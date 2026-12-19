@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-label="Santiago Moreno — Desarrollador Full-Stack">
+  <title>Santiago Moreno — Desarrollador Full-Stack</title>
+  <defs>
+    <linearGradient id="bgGrad-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7F9FC"/>
+      <stop offset="55%" stop-color="#EEF3F8"/>
+      <stop offset="100%" stop-color="#F7F9FC"/>
+    </linearGradient>
+    <linearGradient id="accentGrad-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F766E"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <pattern id="grid-light" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#E2EAF2" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="360" rx="24" fill="url(#bgGrad-light)"/>
+  <rect width="1200" height="360" rx="24" fill="url(#grid-light)" opacity="0.45"/>
+  <rect x="1" y="1" width="1198" height="358" rx="23" fill="none" stroke="#D7E0EA" stroke-width="2"/>
+
+  <circle cx="1040" cy="70" r="120" fill="#0F766E" opacity="0.08"/>
+  <circle cx="1120" cy="280" r="90" fill="#14B8A6" opacity="0.08"/>
+  <rect x="900" y="48" width="240" height="264" rx="20" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.5" opacity="0.92"/>
+  <rect x="924" y="78" width="80" height="8" rx="4" fill="#0F766E"/>
+  <rect x="924" y="106" width="192" height="10" rx="5" fill="#E2EAF2"/>
+  <rect x="924" y="132" width="156" height="10" rx="5" fill="#E2EAF2"/>
+  <rect x="924" y="168" width="48" height="48" rx="12" fill="#CCFBF1"/>
+  <rect x="984" y="168" width="48" height="48" rx="12" fill="#CCFBF1"/>
+  <rect x="1044" y="168" width="48" height="48" rx="12" fill="#CCFBF1"/>
+  <rect x="924" y="236" width="192" height="44" rx="12" fill="#0F766E" opacity="0.9"/>
+
+  <rect x="48" y="48" width="220" height="34" rx="17" fill="#CCFBF1"/>
+  <circle cx="70" cy="65" r="5" fill="#0F766E"/>
+  <text x="86" y="71" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" font-weight="600" fill="#115E59">Disponible para remoto</text>
+
+  <text x="48" y="140" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="46" font-weight="700" fill="#0F1B2D">Santiago Moreno</text>
+  <text x="48" y="188" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="26" font-weight="600" fill="#0F766E">Desarrollador Full-Stack</text>
+  <text x="48" y="232" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" fill="#5B6B7C">Loja, Ecuador · Remoto LATAM · ~6 años de experiencia</text>
+  <text x="48" y="268" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" fill="#5B6B7C">React · TypeScript · NestJS · Firebase · AWS · Flutter</text>
+
+  <rect x="48" y="296" width="120" height="4" rx="2" fill="url(#accentGrad-light)"/>
+  <text x="180" y="302" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#5B6B7C">@5murdok5</text>
+</svg>

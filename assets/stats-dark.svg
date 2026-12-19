@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Estadísticas de GitHub de Santiago Moreno">
+  <title>Estadísticas de GitHub — Santiago Moreno</title>
+  <defs>
+    <linearGradient id="statsBg-dark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="360" rx="24" fill="url(#statsBg-dark)"/>
+  <rect x="1" y="1" width="898" height="358" rx="23" fill="none" stroke="#30363D" stroke-width="2"/>
+
+  <text x="36" y="48" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#E6EDF3">GitHub en números</text>
+  <text x="36" y="78" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#8B949E">Datos en vivo vía API · actualizado 19 dic 2026</text>
+  <rect x="700" y="34" width="164" height="36" rx="18" fill="#134E4A"/>
+  <text x="782" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#99F6E4">@5murdok5</text>
+
+  <g transform="translate(36, 108)">
+    <rect width="264" height="100" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#8B949E">Repos públicos</text>
+    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#E6EDF3">29</text>
+  </g>
+  <g transform="translate(324, 108)">
+    <rect width="264" height="100" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#8B949E">Stars recibidas</text>
+    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#E6EDF3">15</text>
+  </g>
+  <g transform="translate(612, 108)">
+    <rect width="264" height="100" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#8B949E">Followers</text>
+    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#E6EDF3">3</text>
+  </g>
+  <g transform="translate(36, 228)">
+    <rect width="264" height="100" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#8B949E">Commits públicos</text>
+    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#E6EDF3">94</text>
+  </g>
+  <g transform="translate(324, 228)">
+    <rect width="264" height="100" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#8B949E">Años en GitHub</text>
+    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#E6EDF3">9</text>
+  </g>
+  <g transform="translate(612, 228)">
+    <rect width="264" height="100" rx="16" fill="#161B22" stroke="#30363D" stroke-width="1.5"/>
+    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#8B949E">Repos propios</text>
+    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#E6EDF3">26</text>
+  </g>
+</svg>
