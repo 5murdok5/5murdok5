@@ -12,7 +12,7 @@
   <rect x="1" y="1" width="898" height="358" rx="23" fill="none" stroke="#D7E0EA" stroke-width="2"/>
 
   <text x="36" y="48" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#0F1B2D">GitHub en números</text>
-  <text x="36" y="78" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5B6B7C">Datos en vivo vía API · actualizado 19 dic 2026</text>
+  <text x="36" y="78" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5B6B7C">Datos en vivo vía API · actualizado 20 dic 2026</text>
   <rect x="700" y="34" width="164" height="36" rx="18" fill="#CCFBF1"/>
   <text x="782" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#115E59">@5murdok5</text>
 
@@ -33,8 +33,8 @@
   </g>
   <g transform="translate(36, 228)">
     <rect width="264" height="100" rx="16" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.5"/>
-    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#5B6B7C">Commits públicos</text>
-    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#0F1B2D">94</text>
+    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#5B6B7C">Contribuciones (año)</text>
+    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#0F1B2D">2.551</text>
   </g>
   <g transform="translate(324, 228)">
     <rect width="264" height="100" rx="16" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.5"/>
