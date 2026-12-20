@@ -1,18 +1,16 @@
 {
-  "generatedAt": "2026-12-20T18:46:28.132Z",
+  "generatedAt": "2026-12-20T19:20:22.066Z",
   "username": "5murdok5",
   "name": "Santiago Moreno",
   "publicRepos": 29,
   "ownRepos": 26,
   "followers": 3,
-  "following": 2,
   "stars": 15,
-  "forks": 0,
   "yearsOnGitHub": 9,
   "createdAt": "2017-08-21T16:51:49Z",
   "commits": 95,
-  "prs": 2,
-  "contributions": 2553,
+  "prs": 3,
+  "contributions": 2554,
   "streaks": {
     "current": 7,
     "longest": 13,
@@ -77,7 +75,7 @@
     {
       "key": "2026-12",
       "label": "dic",
-      "value": 310
+      "value": 311
     }
   ],
   "languages": [
@@ -85,13 +83,13 @@
       "name": "JavaScript",
       "count": 8,
       "pct": 42.1,
-      "color": "#F1E05A"
+      "color": "#F7DF1E"
     },
     {
       "name": "HTML",
       "count": 5,
       "pct": 26.3,
-      "color": "#E34C26"
+      "color": "#E34F26"
     },
     {
       "name": "Dart",

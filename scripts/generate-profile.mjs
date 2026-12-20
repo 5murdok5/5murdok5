@@ -1,205 +1,123 @@
 #!/usr/bin/env node
 /**
- * Genera SVGs del perfil (hero, bento stats, proyectos, stack, contacto)
- * en modo claro y oscuro. Cero dependencias — Node 20+.
+ * Generador del perfil GitHub — estética editorial Overtake + composición asimétrica.
+ * Fuentes WOFF2 embebidas, iconos Simple Icons, datos vivos de GitHub.
  *
- * Uso:
  *   pnpm generate
- *   GITHUB_TOKEN=... node scripts/generate-profile.mjs
  */
 
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, "..");
 const ASSETS = join(ROOT, "assets");
+const FONTS_DIR = join(ASSETS, "fonts");
+const ICONS_DIR = join(ASSETS, "icons");
+const SITES_DIR = join(ASSETS, "sites");
 
 const USERNAME = "5murdok5";
-const DISPLAY_NAME = "Santiago Moreno";
-const ROLE = "Desarrollador Full-Stack";
-const LOCATION = "Loja, Ecuador";
-const AVAILABILITY = "Disponible para trabajo remoto · Loja, Ecuador";
-const EXPERIENCE = "~6 años";
-const TAGLINE =
-  "Productos web y móviles en producción · ownership de extremo a extremo";
+const GUTTER = 8;
+const ROW = 900;
 
-const FONT_SANS =
-  "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif";
-const FONT_MONO =
-  "ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace";
+const PAL = {
+  paper: "#F0F0F0",
+  paperSoft: "#F5F4F0",
+  ink: "#0B0B0C",
+  muted: "#6A6E6E",
+  faint: "#9AA0A0",
+  dark: "#122020",
+  darkTile: "#2A3636",
+  lime: "#9EFC65",
+  pink: "#FFBCFC",
+  butter: "#FDE589",
+  line: "#E4E4E4",
+  white: "#FFFFFF",
+};
 
-/** Paleta editorial/tech coherente (teal + slate). Evita clichés purple/cream. */
 const THEMES = {
   light: {
     name: "light",
-    bg: "#F4F7FA",
-    bgSoft: "#E8EEF5",
-    surface: "#FFFFFF",
-    border: "#D5DEE8",
-    text: "#0B1623",
-    muted: "#5A6B7D",
-    faint: "#8A9AAB",
-    accent: "#0D9488",
-    accentSoft: "#CCFBF1",
-    accentText: "#0F766E",
-    accentDeep: "#115E59",
-    bar: "#14B8A6",
-    grid: "#E2EAF2",
-    success: "#059669",
-    warn: "#D97706",
-    chip: "#EEF4F9",
-    loudBg: "#0B1623",
-    loudFg: "#F4F7FA",
-    loudSub: "#A8B8C8",
-    loudAccent: "#2DD4BF",
+    page: PAL.paper,
+    surface: PAL.paperSoft,
+    ink: PAL.ink,
+    muted: PAL.muted,
+    faint: PAL.faint,
+    border: PAL.line,
+    dark: PAL.dark,
+    darkTile: PAL.darkTile,
+    lime: PAL.lime,
+    pink: PAL.pink,
+    butter: PAL.butter,
+    onDark: PAL.paperSoft,
+    onLime: PAL.ink,
+    track: "#E8E8E8",
   },
   dark: {
     name: "dark",
-    bg: "#0D1117",
-    bgSoft: "#161B22",
-    surface: "#161B22",
-    border: "#30363D",
-    text: "#E6EDF3",
-    muted: "#8B949E",
-    faint: "#6E7681",
-    accent: "#2DD4BF",
-    accentSoft: "#134E4A",
-    accentText: "#5EEAD4",
-    accentDeep: "#99F6E4",
-    bar: "#14B8A6",
-    grid: "#21262D",
-    success: "#34D399",
-    warn: "#FBBF24",
-    chip: "#21262D",
-    loudBg: "#0D1117",
-    loudFg: "#E6EDF3",
-    loudSub: "#8B949E",
-    loudAccent: "#2DD4BF",
+    page: PAL.ink,
+    surface: PAL.dark,
+    ink: PAL.paperSoft,
+    muted: "#A8ADAD",
+    faint: "#7A8080",
+    border: "#2F3838",
+    dark: "#1A1E1E",
+    darkTile: PAL.darkTile,
+    lime: PAL.lime,
+    pink: PAL.pink,
+    butter: PAL.butter,
+    onDark: PAL.paperSoft,
+    onLime: PAL.ink,
+    track: "#2A3636",
   },
 };
 
-const PROJECTS = [
-  {
-    key: "rapifas",
-    name: "Rapifas Courier",
-    metric: "1.000–3.000 envíos/mes",
-    description: "Plataforma integral de courier: web, API, operación y app móvil.",
-    tags: ["React", "NestJS", "Firebase", "Flutter"],
-    url: "https://rapifas.com.ec",
-    badge: "En producción",
-  },
-  {
-    key: "vlocs",
-    name: "Vlocs",
-    metric: "SaaS multi-tenant",
-    description: "Logística para couriers. React, TypeScript, Firebase y AWS.",
-    tags: ["React", "TypeScript", "Firebase", "AWS"],
-    url: "https://vlocs.ec",
-    badge: "En producción",
-  },
-  {
-    key: "idcode",
-    name: "idCode",
-    metric: "Software a medida",
-    description: "Desarrollo de plataformas web y aplicaciones móviles.",
-    tags: ["React", "Node.js", "Flutter"],
-    url: "https://idcode.ec",
-    badge: "En producción",
-  },
-  {
-    key: "atenea",
-    name: "Atenea",
-    metric: "Certificaciones",
-    description: "Plataforma web de certificaciones en producción.",
-    tags: ["React", "Firebase"],
-    url: "https://atenea.ec",
-    badge: "En producción",
-  },
-];
-
-const BUILDING_NOW = {
-  key: "phonebox",
-  name: "PhoneBox v2",
-  metric: "Open source · MIT",
-  description:
-    "Mando remoto de macOS desde el teléfono (estilo Steam Deck). Arquitectura ligera en Rust, protocolo versionado sobre WebSocket/LAN y tokens de diseño generados.",
-  tags: ["Rust", "WebSocket", "macOS", "Mobile"],
-  badge: "En desarrollo · MIT",
-  url: null, // repo privado — sin enlace público
+const BRAND = {
+  react: "#61DAFB",
+  typescript: "#3178C6",
+  javascript: "#F7DF1E",
+  vite: "#646CFF",
+  html5: "#E34F26",
+  css3: "#1572B6",
+  flutter: "#02569B",
+  dart: "#0175C2",
+  nodedotjs: "#339933",
+  nestjs: "#E0234E",
+  express: "#000000",
+  firebase: "#FFCA28",
+  amazonaws: "#FF9900",
+  googlegemini: "#8E75B2",
+  paypal: "#00457C",
+  rust: "#000000",
+  github: "#181717",
+  gmail: "#EA4335",
+  linkedin: "#0A66C2",
+  apple: "#000000",
 };
 
-const STACK_CATEGORIES = [
-  {
-    title: "Frontend",
-    items: ["React", "TypeScript", "JavaScript", "Vite", "HTML5", "CSS3"],
-  },
-  {
-    title: "Mobile",
-    items: ["Flutter", "Dart"],
-  },
-  {
-    title: "Backend & Cloud",
-    items: [
-      "Node.js",
-      "NestJS",
-      "Express",
-      "Firebase",
-      "AWS Amplify",
-      "Lambda",
-      "DynamoDB",
-    ],
-  },
-  {
-    title: "IA, pagos & método",
-    items: [
-      "Gemini API",
-      "Harnesses de agentes",
-      "Prototipado con IA",
-      "Payphone",
-      "PayPal",
-      "Scrum",
-    ],
-  },
-];
-
-const CONTACTS = [
-  {
-    key: "linkedin",
-    label: "LinkedIn",
-    handle: "santiagomorenoecl",
-    url: "https://linkedin.com/in/santiagomorenoecl",
-  },
-  {
-    key: "email",
-    label: "Email",
-    handle: "santiago.moreno52@gmail.com",
-    url: "mailto:santiago.moreno52@gmail.com",
-  },
-  {
-    key: "vlocs",
-    label: "Vlocs",
-    handle: "vlocs.ec",
-    url: "https://vlocs.ec",
-  },
-  {
-    key: "idcode",
-    label: "idCode",
-    handle: "idcode.ec",
-    url: "https://idcode.ec",
-  },
-];
+const ALLOWED_LANGUAGES = new Set([
+  "TypeScript",
+  "JavaScript",
+  "Dart",
+  "HTML",
+  "CSS",
+  "Shell",
+]);
 
 const LANG_COLORS = {
   TypeScript: "#3178C6",
-  JavaScript: "#F1E05A",
+  JavaScript: "#F7DF1E",
   Dart: "#00B4AB",
-  HTML: "#E34C26",
-  CSS: "#563D7C",
+  HTML: "#E34F26",
+  CSS: "#1572B6",
   Shell: "#89E051",
-  other: "#8B949E",
+  other: "#9AA0A0",
 };
+
+let FONTS = {};
+let ICONS = {};
+let IMAGES = {};
 
 function escapeXml(value) {
   return String(value)
@@ -216,40 +134,119 @@ function formatNumber(n) {
 }
 
 function yearsSince(isoDate) {
-  const start = new Date(isoDate).getTime();
-  const years = (Date.now() - start) / (1000 * 60 * 60 * 24 * 365.25);
+  const years = (Date.now() - new Date(isoDate).getTime()) / (1000 * 60 * 60 * 24 * 365.25);
   return Math.max(1, Math.floor(years));
 }
 
 function wrapText(text, maxChars, maxLines = 2) {
   const words = String(text).split(/\s+/);
   const lines = [];
-  let current = "";
-  for (const word of words) {
-    const next = current ? `${current} ${word}` : word;
-    if (next.length > maxChars && current) {
-      lines.push(current);
-      current = word;
+  let cur = "";
+  for (const w of words) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (next.length > maxChars && cur) {
+      lines.push(cur);
+      cur = w;
       if (lines.length >= maxLines) break;
-    } else {
-      current = next;
-    }
+    } else cur = next;
   }
-  if (lines.length < maxLines && current) lines.push(current);
-  if (lines.length > maxLines) {
-    lines.length = maxLines;
-    const last = lines[maxLines - 1];
-    lines[maxLines - 1] =
-      last.length > 3 ? `${last.slice(0, maxChars - 1)}…` : last;
-  } else if (lines.length === maxLines) {
-    const remaining = words.join(" ").slice(lines.join(" ").length).trim();
-    if (remaining) {
+  if (lines.length < maxLines && cur) lines.push(cur);
+  if (lines.length === maxLines) {
+    const joined = lines.join(" ");
+    if (words.join(" ").length > joined.length) {
       const last = lines[maxLines - 1];
-      lines[maxLines - 1] =
-        last.length > 3 ? `${last.slice(0, Math.max(0, maxChars - 1))}…` : last;
+      lines[maxLines - 1] = last.length > 4 ? `${last.slice(0, maxChars - 1)}…` : last;
     }
   }
-  return lines;
+  return lines.slice(0, maxLines);
+}
+
+async function loadAssets() {
+  FONTS = {
+    display800: await readFile(join(FONTS_DIR, "display-800.woff2")),
+    display700: await readFile(join(FONTS_DIR, "display-700.woff2")),
+    display600: await readFile(join(FONTS_DIR, "display-600.woff2")),
+    body400: await readFile(join(FONTS_DIR, "body-400.woff2")),
+    body600: await readFile(join(FONTS_DIR, "body-600.woff2")),
+  };
+  ICONS = JSON.parse(await readFile(join(ICONS_DIR, "paths.json"), "utf8"));
+  for (const name of [
+    "rapifas-wide",
+    "rapifas-card",
+    "vlocs-card",
+    "idcode-card",
+    "atenea-card",
+  ]) {
+    IMAGES[name] = await readFile(join(SITES_DIR, `${name}.jpg`));
+  }
+}
+
+function fontCss(faces = ["display", "body"]) {
+  const parts = [];
+  if (faces.includes("display")) {
+    parts.push(
+      `@font-face{font-family:PDisplay;font-weight:800;src:url(data:font/woff2;base64,${FONTS.display800.toString("base64")}) format("woff2");}`,
+      `@font-face{font-family:PDisplay;font-weight:700;src:url(data:font/woff2;base64,${FONTS.display700.toString("base64")}) format("woff2");}`,
+      `@font-face{font-family:PDisplay;font-weight:600;src:url(data:font/woff2;base64,${FONTS.display600.toString("base64")}) format("woff2");}`,
+    );
+  }
+  if (faces.includes("body")) {
+    parts.push(
+      `@font-face{font-family:PBody;font-weight:400;src:url(data:font/woff2;base64,${FONTS.body400.toString("base64")}) format("woff2");}`,
+      `@font-face{font-family:PBody;font-weight:600;src:url(data:font/woff2;base64,${FONTS.body600.toString("base64")}) format("woff2");}`,
+    );
+  }
+  return parts.join("");
+}
+
+function icon(slug, x, y, size = 18, fill) {
+  const d = ICONS[slug];
+  if (!d) return "";
+  const color = fill || BRAND[slug] || "#0B0B0C";
+  const s = size / 24;
+  return `<g transform="translate(${x} ${y}) scale(${s})"><path d="${d}" fill="${color}"/></g>`;
+}
+
+function arrowCircle(cx, cy, r, bg, fg) {
+  return `
+  <circle cx="${cx}" cy="${cy}" r="${r}" fill="${bg}"/>
+  <path d="M${cx - r * 0.25} ${cy + r * 0.25} L${cx + r * 0.2} ${cy - r * 0.2} M${cx - r * 0.05} ${cy - r * 0.2} H${cx + r * 0.2} V${cy + r * 0.05}" stroke="${fg}" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+}
+
+function svgCard({
+  width,
+  height,
+  theme,
+  title,
+  aria,
+  body,
+  bg,
+  stroke,
+  rx = 28,
+  faces = ["display", "body"],
+  anim = false,
+}) {
+  const fill = bg || theme.page;
+  const border = stroke === false ? "" : `<rect x="${GUTTER + 0.75}" y="${GUTTER + 0.75}" width="${width - GUTTER * 2 - 1.5}" height="${height - GUTTER * 2 - 1.5}" rx="${rx - 1}" fill="none" stroke="${stroke || theme.border}" stroke-width="1"/>`;
+  const pulse = anim
+    ? `.pulse{animation:pulse 2.4s ease-in-out infinite}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}`
+    : "";
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(aria || title)}">
+  <title>${escapeXml(title)}</title>
+  <defs>
+    <style><![CDATA[
+      ${fontCss(faces)}
+      text{font-variant-numeric:tabular-nums}
+      ${pulse}
+      @media (prefers-reduced-motion:reduce){.pulse{animation:none}}
+    ]]></style>
+  </defs>
+  <rect x="${GUTTER}" y="${GUTTER}" width="${width - GUTTER * 2}" height="${height - GUTTER * 2}" rx="${rx}" fill="${fill}"/>
+  ${border}
+${body}
+</svg>
+`;
 }
 
 async function githubFetch(url, { token, accept } = {}) {
@@ -259,11 +256,10 @@ async function githubFetch(url, { token, accept } = {}) {
     "X-GitHub-Api-Version": "2022-11-28",
   };
   if (token) headers.Authorization = `Bearer ${token}`;
-
   const response = await fetch(url, { headers });
   if (!response.ok) {
     const body = await response.text();
-    throw new Error(`GitHub API ${response.status} ${url}: ${body.slice(0, 200)}`);
+    throw new Error(`GitHub API ${response.status}: ${body.slice(0, 180)}`);
   }
   return response.json();
 }
@@ -281,24 +277,19 @@ async function githubGraphql(query, variables, token) {
   });
   if (!response.ok) return null;
   const json = await response.json();
-  if (json.errors?.length) {
-    console.warn("GraphQL warnings:", json.errors.map((e) => e.message).join("; "));
-  }
   return json.data ?? null;
 }
 
 async function fetchAllRepos(username, token) {
   const repos = [];
-  let page = 1;
-  while (page <= 10) {
+  for (let page = 1; page <= 10; page += 1) {
     const batch = await githubFetch(
       `https://api.github.com/users/${username}/repos?per_page=100&page=${page}&type=owner&sort=updated`,
       { token },
     );
-    if (!Array.isArray(batch) || batch.length === 0) break;
+    if (!batch.length) break;
     repos.push(...batch);
     if (batch.length < 100) break;
-    page += 1;
   }
   return repos;
 }
@@ -309,7 +300,7 @@ async function fetchSearchCount(query, token) {
       `https://api.github.com/search/issues?q=${encodeURIComponent(query)}&per_page=1`,
       { token },
     );
-    return typeof data.total_count === "number" ? data.total_count : null;
+    return data.total_count ?? null;
   } catch {
     return null;
   }
@@ -321,7 +312,7 @@ async function fetchPublicCommitCount(username, token) {
       `https://api.github.com/search/commits?q=author:${encodeURIComponent(username)}`,
       { token },
     );
-    return typeof data.total_count === "number" ? data.total_count : null;
+    return data.total_count ?? null;
   } catch {
     return null;
   }
@@ -329,7 +320,6 @@ async function fetchPublicCommitCount(username, token) {
 
 function computeStreaks(days) {
   if (!days?.length) return { current: 0, longest: 0, activeDays: 0 };
-
   const sorted = [...days].sort((a, b) => a.date.localeCompare(b.date));
   let longest = 0;
   let run = 0;
@@ -337,43 +327,40 @@ function computeStreaks(days) {
     if (day.contributionCount > 0) {
       run += 1;
       longest = Math.max(longest, run);
-    } else {
-      run = 0;
-    }
+    } else run = 0;
   }
-
-  // Current streak: walk backwards from the most recent day with activity,
-  // allowing "today" to be empty if yesterday still has a streak.
   let current = 0;
   const reversed = [...sorted].reverse();
-  const today = reversed[0];
-  let startIndex = 0;
-  if (today && today.contributionCount === 0) startIndex = 1;
-  for (let i = startIndex; i < reversed.length; i += 1) {
+  let i = 0;
+  if (reversed[0]?.contributionCount === 0) i = 1;
+  for (; i < reversed.length; i += 1) {
     if (reversed[i].contributionCount > 0) current += 1;
     else break;
   }
-
-  const activeDays = sorted.filter((d) => d.contributionCount > 0).length;
-  return { current, longest, activeDays };
+  return {
+    current,
+    longest,
+    activeDays: sorted.filter((d) => d.contributionCount > 0).length,
+  };
 }
 
 function computeMonthly(days) {
   const map = new Map();
   for (const day of days) {
-    const key = day.date.slice(0, 7); // YYYY-MM
+    const key = day.date.slice(0, 7);
     map.set(key, (map.get(key) || 0) + day.contributionCount);
   }
-  const keys = [...map.keys()].sort();
-  const last12 = keys.slice(-12);
-  return last12.map((key) => {
-    const [year, month] = key.split("-");
-    const label = new Date(Number(year), Number(month) - 1, 1)
-      .toLocaleDateString("es-EC", { month: "short" })
-      .replace(".", "")
-      .slice(0, 3);
-    return { key, label, value: map.get(key) || 0 };
-  });
+  return [...map.keys()]
+    .sort()
+    .slice(-12)
+    .map((key) => {
+      const [y, m] = key.split("-");
+      const label = new Date(Number(y), Number(m) - 1, 1)
+        .toLocaleDateString("es-EC", { month: "short" })
+        .replace(".", "")
+        .slice(0, 3);
+      return { key, label, value: map.get(key) || 0 };
+    });
 }
 
 async function fetchContributionData(username, token) {
@@ -383,25 +370,17 @@ async function fetchContributionData(username, token) {
         contributionsCollection {
           contributionCalendar {
             totalContributions
-            weeks {
-              contributionDays {
-                date
-                contributionCount
-                weekday
-              }
-            }
+            weeks { contributionDays { date contributionCount weekday } }
           }
         }
       }
     }
   `;
   const data = await githubGraphql(query, { login: username }, token);
-  const calendar =
-    data?.user?.contributionsCollection?.contributionCalendar ?? null;
+  const calendar = data?.user?.contributionsCollection?.contributionCalendar;
   if (!calendar) {
     return {
       totalContributions: null,
-      days: [],
       streaks: { current: 0, longest: 0, activeDays: 0 },
       monthly: [],
     };
@@ -409,27 +388,15 @@ async function fetchContributionData(username, token) {
   const days = calendar.weeks.flatMap((w) => w.contributionDays);
   return {
     totalContributions: calendar.totalContributions,
-    days,
     streaks: computeStreaks(days),
     monthly: computeMonthly(days),
   };
 }
 
-/** Lenguajes permitidos en el perfil (stack verificado). Excluye Python/PHP/etc. */
-const ALLOWED_LANGUAGES = new Set([
-  "TypeScript",
-  "JavaScript",
-  "Dart",
-  "HTML",
-  "CSS",
-  "Shell",
-]);
-
 function computeLanguages(repos) {
   const counts = new Map();
   for (const repo of repos) {
-    if (repo.fork || !repo.language) continue;
-    if (!ALLOWED_LANGUAGES.has(repo.language)) continue;
+    if (repo.fork || !repo.language || !ALLOWED_LANGUAGES.has(repo.language)) continue;
     counts.set(repo.language, (counts.get(repo.language) || 0) + 1);
   }
   const total = [...counts.values()].reduce((a, b) => a + b, 0) || 1;
@@ -441,35 +408,27 @@ function computeLanguages(repos) {
       color: LANG_COLORS[name] || LANG_COLORS.other,
     }))
     .sort((a, b) => b.count - a.count)
-    .slice(0, 6);
+    .slice(0, 5);
 }
 
 async function collectStats() {
   const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || "";
-  const user = await githubFetch(`https://api.github.com/users/${USERNAME}`, {
-    token,
-  });
+  const user = await githubFetch(`https://api.github.com/users/${USERNAME}`, { token });
   const repos = await fetchAllRepos(USERNAME, token);
-  const own = repos.filter((repo) => !repo.fork);
-  const stars = own.reduce((sum, repo) => sum + (repo.stargazers_count || 0), 0);
-  const forks = own.reduce((sum, repo) => sum + (repo.forks_count || 0), 0);
-
+  const own = repos.filter((r) => !r.fork);
   const [commits, contributions, prs] = await Promise.all([
     fetchPublicCommitCount(USERNAME, token),
     fetchContributionData(USERNAME, token),
     fetchSearchCount(`author:${USERNAME} type:pr`, token),
   ]);
-
   return {
     generatedAt: new Date().toISOString(),
     username: USERNAME,
-    name: user.name || DISPLAY_NAME,
+    name: user.name || "Santiago Moreno",
     publicRepos: user.public_repos ?? own.length,
     ownRepos: own.length,
     followers: user.followers ?? 0,
-    following: user.following ?? 0,
-    stars,
-    forks,
+    stars: own.reduce((s, r) => s + (r.stargazers_count || 0), 0),
     yearsOnGitHub: yearsSince(user.created_at),
     createdAt: user.created_at,
     commits,
@@ -481,633 +440,566 @@ async function collectStats() {
   };
 }
 
-function svgShell({
-  width,
-  height,
-  themeName,
-  theme,
-  title,
-  aria,
-  body,
-  rx = 20,
-  loud = false,
-}) {
-  const bg = loud ? theme.loudBg : theme.bg;
-  const border = loud ? "none" : theme.border;
-  return `<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${escapeXml(aria || title)}">
-  <title>${escapeXml(title)}</title>
-  <defs>
-    <linearGradient id="bg-${themeName}-${escapeXml(title).slice(0, 12).replace(/\s/g, "")}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${bg}"/>
-      <stop offset="100%" stop-color="${loud ? theme.loudBg : theme.bgSoft}"/>
-    </linearGradient>
-    <style><![CDATA[
-      .pulse { animation: pulse 2.2s ease-in-out infinite; }
-      @keyframes pulse {
-        0%, 100% { opacity: 1; r: 5; }
-        50% { opacity: 0.35; r: 9; }
-      }
-      .fadein { animation: fadein 0.8s ease-out both; }
-      @keyframes fadein {
-        from { opacity: 0; transform: translateY(6px); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-    ]]></style>
-  </defs>
-  <rect width="${width}" height="${height}" rx="${rx}" fill="${bg}"/>
-  ${
-    border === "none"
-      ? ""
-      : `<rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="${rx - 1}" fill="none" stroke="${border}" stroke-width="1.5"/>`
-  }
-${body}
-</svg>
-`;
-}
+/* -------------------- cards -------------------- */
 
-function renderHero(themeName, theme) {
-  const width = 900;
-  const height = 280;
-  const loud = true;
+function renderHero(theme) {
+  const w = ROW;
+  const h = 300;
   const body = `
-  <defs>
-    <linearGradient id="heroAccent-${themeName}" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="${theme.loudAccent}" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="${theme.accent}" stop-opacity="0.2"/>
-    </linearGradient>
-    <pattern id="heroGrid-${themeName}" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="${theme.loudAccent}" stroke-opacity="0.08" stroke-width="1"/>
-    </pattern>
-  </defs>
-  <rect width="${width}" height="${height}" rx="20" fill="${theme.loudBg}"/>
-  <rect width="${width}" height="${height}" rx="20" fill="url(#heroGrid-${themeName})"/>
-  <circle cx="780" cy="40" r="120" fill="${theme.loudAccent}" opacity="0.12"/>
-  <circle cx="860" cy="220" r="90" fill="${theme.accent}" opacity="0.1"/>
-  <rect x="700" y="56" width="160" height="168" rx="16" fill="none" stroke="${theme.loudAccent}" stroke-opacity="0.35" stroke-width="1.5"/>
-  <rect x="724" y="80" width="56" height="6" rx="3" fill="${theme.loudAccent}"/>
-  <rect x="724" y="104" width="112" height="8" rx="4" fill="${theme.loudFg}" opacity="0.15"/>
-  <rect x="724" y="124" width="88" height="8" rx="4" fill="${theme.loudFg}" opacity="0.12"/>
-  <rect x="724" y="156" width="36" height="36" rx="10" fill="${theme.loudAccent}" opacity="0.25"/>
-  <rect x="772" y="156" width="36" height="36" rx="10" fill="${theme.loudAccent}" opacity="0.18"/>
-  <rect x="820" y="156" width="36" height="36" rx="10" fill="${theme.loudAccent}" opacity="0.12"/>
-  <rect x="724" y="208" width="112" height="28" rx="8" fill="${theme.loudAccent}" opacity="0.85"/>
+  <text x="36" y="52" font-family="PBody" font-size="13" font-weight="600" fill="${theme.lime}">Disponible para remoto, desde Loja, Ecuador</text>
+  <circle cx="24" cy="48" r="4.5" fill="${theme.lime}"/>
+  <circle class="pulse" cx="24" cy="48" r="4.5" fill="${theme.lime}"/>
 
-  <g class="fadein">
-    <rect x="36" y="36" width="360" height="32" rx="16" fill="${theme.loudAccent}" opacity="0.16"/>
-    <circle cx="56" cy="52" r="5" fill="${theme.loudAccent}"/>
-    <circle class="pulse" cx="56" cy="52" r="5" fill="${theme.loudAccent}" opacity="0.5"/>
-    <text x="72" y="57" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="${theme.loudAccent}">${escapeXml(AVAILABILITY)}</text>
-  </g>
+  <text x="24" y="118" font-family="PDisplay" font-weight="800" font-size="52" fill="${theme.onDark}" letter-spacing="-1.2">Santiago Moreno</text>
+  <text x="24" y="158" font-family="PDisplay" font-weight="600" font-size="22" fill="${theme.lime}">Desarrollador Full-Stack, ~6 años</text>
 
-  <text x="36" y="118" font-family="${FONT_SANS}" font-size="42" font-weight="750" fill="${theme.loudFg}">${escapeXml(DISPLAY_NAME)}</text>
-  <text x="36" y="158" font-family="${FONT_SANS}" font-size="22" font-weight="600" fill="${theme.loudAccent}">${escapeXml(ROLE)} · ${escapeXml(EXPERIENCE)}</text>
-  <text x="36" y="196" font-family="${FONT_SANS}" font-size="15" fill="${theme.loudSub}">${escapeXml(TAGLINE)}</text>
-  <text x="36" y="228" font-family="${FONT_SANS}" font-size="14" fill="${theme.loudSub}">React · TypeScript · NestJS · Firebase · AWS · Flutter · Gemini</text>
-  <rect x="36" y="248" width="96" height="3" rx="1.5" fill="url(#heroAccent-${themeName})"/>
-  <text x="144" y="253" font-family="${FONT_MONO}" font-size="12" fill="${theme.loudSub}">@${escapeXml(USERNAME)}</text>
+  <text x="24" y="198" font-family="PBody" font-size="15" fill="${theme.onDark}" opacity="0.82">Hago productos que ya corren en producción:</text>
+  <text x="24" y="220" font-family="PBody" font-size="15" fill="${theme.onDark}" opacity="0.82">courier, logística y software a medida desde Ecuador.</text>
+
+  <a href="mailto:santiago.moreno52@gmail.com">
+    <rect x="24" y="244" width="168" height="36" rx="18" fill="${theme.lime}"/>
+    <text x="44" y="267" font-family="PBody" font-weight="600" font-size="14" fill="${theme.onLime}">Escribirme</text>
+    ${arrowCircle(168, 262, 12, theme.onLime, theme.lime)}
+  </a>
+
+  <text x="212" y="267" font-family="PBody" font-size="13" fill="${theme.onDark}" opacity="0.55">@${USERNAME}</text>
+
+  <circle cx="780" cy="90" r="78" fill="${theme.lime}" opacity="0.95"/>
+  <circle cx="860" cy="210" r="54" fill="${theme.pink}" opacity="0.9"/>
+  <rect x="700" y="150" width="72" height="72" rx="18" fill="${theme.butter}" transform="rotate(-12 736 186)"/>
 `;
-
-  return svgShell({
-    width,
-    height,
-    themeName,
+  return svgCard({
+    width: w,
+    height: h,
     theme,
-    title: `${DISPLAY_NAME} — ${ROLE}`,
-    aria: `${DISPLAY_NAME}, ${ROLE}, ${LOCATION}`,
+    title: "Santiago Moreno — Desarrollador Full-Stack",
+    aria: "Santiago Moreno, desarrollador Full-Stack en Loja, Ecuador",
     body,
-    loud,
+    bg: theme.dark,
+    stroke: false,
+    rx: 30,
+    anim: true,
   });
 }
 
-function renderActivity(themeName, theme, stats) {
-  const width = 440;
-  const height = 260;
+function renderActivity(theme, stats) {
+  const w = 540;
+  const h = 280;
   const contrib = formatNumber(stats.contributions);
-  const current = formatNumber(stats.streaks?.current ?? 0);
-  const longest = formatNumber(stats.streaks?.longest ?? 0);
-  const commits = formatNumber(stats.commits);
-  const prs = formatNumber(stats.prs);
-  const repos = formatNumber(stats.publicRepos);
-  const updated = new Date(stats.generatedAt).toLocaleDateString("es-EC", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-  });
-
   const body = `
-  <text x="24" y="36" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="${theme.muted}">Actividad y racha</text>
-  <text x="24" y="78" font-family="${FONT_SANS}" font-size="40" font-weight="750" fill="${theme.text}">${escapeXml(contrib)}</text>
-  <text x="24" y="104" font-family="${FONT_SANS}" font-size="13" fill="${theme.muted}">contribuciones · último año</text>
+  <text x="28" y="42" font-family="PBody" font-weight="600" font-size="13" fill="${theme.onLime}" opacity="0.75">Actividad en GitHub</text>
+  <text x="28" y="108" font-family="PDisplay" font-weight="800" font-size="64" fill="${theme.onLime}" letter-spacing="-1.5">${escapeXml(contrib)}</text>
+  <text x="28" y="138" font-family="PBody" font-size="15" fill="${theme.onLime}" opacity="0.8">contribuciones en el último año</text>
 
-  <rect x="24" y="124" width="188" height="56" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
-  <text x="40" y="148" font-family="${FONT_SANS}" font-size="11" fill="${theme.faint}">Racha actual</text>
-  <text x="40" y="168" font-family="${FONT_SANS}" font-size="20" font-weight="700" fill="${theme.accentText}">${escapeXml(current)} días</text>
+  <rect x="28" y="164" width="230" height="72" rx="16" fill="${theme.onLime}" opacity="0.14"/>
+  <text x="44" y="194" font-family="PBody" font-size="12" fill="${theme.onLime}" opacity="0.7">Racha actual</text>
+  <text x="44" y="220" font-family="PDisplay" font-weight="700" font-size="26" fill="${theme.onLime}">${formatNumber(stats.streaks?.current ?? 0)} días</text>
 
-  <rect x="228" y="124" width="188" height="56" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
-  <text x="244" y="148" font-family="${FONT_SANS}" font-size="11" fill="${theme.faint}">Más larga</text>
-  <text x="244" y="168" font-family="${FONT_SANS}" font-size="20" font-weight="700" fill="${theme.text}">${escapeXml(longest)} días</text>
+  <rect x="274" y="164" width="230" height="72" rx="16" fill="${theme.onLime}" opacity="0.14"/>
+  <text x="290" y="194" font-family="PBody" font-size="12" fill="${theme.onLime}" opacity="0.7">La más larga</text>
+  <text x="290" y="220" font-family="PDisplay" font-weight="700" font-size="26" fill="${theme.onLime}">${formatNumber(stats.streaks?.longest ?? 0)} días</text>
 
-  <text x="24" y="214" font-family="${FONT_MONO}" font-size="12" fill="${theme.muted}">commits ${escapeXml(commits)}  ·  PRs ${escapeXml(prs)}  ·  repos ${escapeXml(repos)}</text>
-  <text x="24" y="238" font-family="${FONT_SANS}" font-size="11" fill="${theme.faint}">Actualizado ${escapeXml(updated)}</text>
+  <text x="28" y="258" font-family="PBody" font-size="12" fill="${theme.onLime}" opacity="0.65">${formatNumber(stats.commits)} commits, ${formatNumber(stats.prs)} PRs, ${formatNumber(stats.publicRepos)} repos</text>
 `;
-
-  return svgShell({
-    width,
-    height,
-    themeName,
+  return svgCard({
+    width: w,
+    height: h,
     theme,
     title: "Actividad y racha",
     aria: `${contrib} contribuciones el último año`,
     body,
+    bg: theme.lime,
+    stroke: false,
+    rx: 28,
   });
 }
 
-function renderTrend(themeName, theme, stats) {
-  const width = 440;
-  const height = 260;
+function renderTrend(theme, stats) {
+  const w = 348;
+  const h = 280;
   const months = stats.monthly?.length
     ? stats.monthly
-    : Array.from({ length: 12 }, (_, i) => ({
-        key: String(i),
-        label: "",
-        value: 0,
-      }));
+    : Array.from({ length: 12 }, (_, i) => ({ label: "", value: 0, key: String(i) }));
   const max = Math.max(...months.map((m) => m.value), 1);
   const chartX = 28;
-  const chartY = 72;
-  const chartW = 384;
-  const chartH = 130;
-  const gap = 8;
+  const chartY = 78;
+  const chartW = 292;
+  const chartH = 140;
+  const gap = 6;
   const barW = (chartW - gap * (months.length - 1)) / months.length;
-
   const bars = months
     .map((m, i) => {
-      const h = Math.max(4, (m.value / max) * chartH);
+      const bh = Math.max(3, (m.value / max) * chartH);
       const x = chartX + i * (barW + gap);
-      const y = chartY + chartH - h;
-      const label = m.label.slice(0, 3);
-      return `
-    <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${h.toFixed(1)}" rx="4" fill="${theme.bar}" opacity="${0.45 + (0.55 * m.value) / max}"/>
-    <text x="${(x + barW / 2).toFixed(1)}" y="${chartY + chartH + 18}" text-anchor="middle" font-family="${FONT_MONO}" font-size="10" fill="${theme.faint}">${escapeXml(label)}</text>`;
+      const y = chartY + chartH - bh;
+      return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="3" fill="${theme.ink}" opacity="${0.35 + (0.65 * m.value) / max}"/>
+    <text x="${(x + barW / 2).toFixed(1)}" y="${chartY + chartH + 18}" text-anchor="middle" font-family="PBody" font-size="9" fill="${theme.faint}">${escapeXml(m.label)}</text>`;
     })
     .join("");
-
   const total = months.reduce((s, m) => s + m.value, 0);
-
   const body = `
-  <text x="24" y="36" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="${theme.muted}">Tendencia mensual</text>
-  <text x="24" y="58" font-family="${FONT_SANS}" font-size="12" fill="${theme.faint}">Últimos 12 meses · ${escapeXml(formatNumber(total))} contribuciones</text>
+  <text x="28" y="42" font-family="PBody" font-weight="600" font-size="13" fill="${theme.muted}">Últimos 12 meses</text>
+  <text x="28" y="64" font-family="PBody" font-size="12" fill="${theme.faint}">${formatNumber(total)} contribuciones</text>
   ${bars}
 `;
-
-  return svgShell({
-    width,
-    height,
-    themeName,
+  return svgCard({
+    width: w,
+    height: h,
     theme,
-    title: "Tendencia mensual de contribuciones",
-    aria: "Gráfico de contribuciones de los últimos 12 meses",
+    title: "Tendencia mensual",
+    aria: "Contribuciones mensuales",
     body,
+    bg: theme.surface,
+    rx: 28,
   });
 }
 
-function renderLanguages(themeName, theme, stats) {
-  const width = 900;
-  const height = 220;
+function renderLanguages(theme, stats) {
+  const w = ROW;
+  const h = 200;
   const langs = stats.languages?.length
     ? stats.languages
-    : [{ name: "TypeScript", pct: 100, color: LANG_COLORS.TypeScript }];
+    : [{ name: "JavaScript", pct: 100, color: LANG_COLORS.JavaScript }];
   const top = langs[0];
-  const barY = 118;
   const barX = 28;
+  const barY = 108;
   const barW = 844;
-  const barH = 18;
-
+  const barH = 16;
   let x = 0;
-  const segments = langs
-    .map((lang, i) => {
-      const w = Math.max(2, (lang.pct / 100) * barW);
-      const seg = `<rect x="${(barX + x).toFixed(1)}" y="${barY}" width="${w.toFixed(1)}" height="${barH}" fill="${lang.color}"${i === 0 ? ` rx="9"` : ""}${i === langs.length - 1 ? ` rx="9"` : ""}/>`;
-      x += w;
-      return seg;
+  const segs = langs
+    .map((lang) => {
+      const sw = Math.max(2, (lang.pct / 100) * barW);
+      const s = `<rect x="${(barX + x).toFixed(1)}" y="${barY}" width="${sw.toFixed(1)}" height="${barH}" fill="${lang.color}"/>`;
+      x += sw;
+      return s;
     })
     .join("");
-
-  // Fix rounded ends with a clip
-  const clipped = `
-  <defs>
-    <clipPath id="langBar-${themeName}"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="9"/></clipPath>
-  </defs>
-  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="9" fill="${theme.chip}"/>
-  <g clip-path="url(#langBar-${themeName})">${segments}</g>`;
-
-  const colW = 210;
   const legend = langs
     .map((lang, i) => {
-      const lx = 28 + (i % 4) * colW;
-      const ly = 162 + Math.floor(i / 4) * 28;
+      const lx = 28 + i * 170;
       return `
-    <g transform="translate(${lx}, ${ly})">
+    <g transform="translate(${lx}, 148)">
       <rect width="10" height="10" rx="3" fill="${lang.color}"/>
-      <text x="16" y="10" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="${theme.text}">${escapeXml(lang.name)}</text>
-      <text x="${16 + Math.min(lang.name.length, 12) * 8.2 + 10}" y="10" font-family="${FONT_MONO}" font-size="12" fill="${theme.muted}">${lang.pct}%</text>
+      <text x="16" y="10" font-family="PBody" font-weight="600" font-size="13" fill="${theme.ink}">${escapeXml(lang.name)}</text>
+      <text x="${16 + Math.min(lang.name.length, 12) * 8 + 8}" y="10" font-family="PBody" font-size="12" fill="${theme.muted}">${lang.pct}%</text>
     </g>`;
     })
     .join("");
-
   const body = `
-  <text x="28" y="36" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="${theme.muted}">Lenguajes principales</text>
-  <text x="28" y="78" font-family="${FONT_SANS}" font-size="36" font-weight="750" fill="${theme.text}">${escapeXml(top.name)}</text>
-  <text x="${28 + top.name.length * 20 + 12}" y="78" font-family="${FONT_SANS}" font-size="28" font-weight="700" fill="${theme.accentText}">${top.pct}%</text>
-  <text x="28" y="102" font-family="${FONT_SANS}" font-size="12" fill="${theme.faint}">Por repositorios propios · datos reales de la API</text>
-  ${clipped}
+  <text x="28" y="40" font-family="PBody" font-weight="600" font-size="13" fill="${theme.muted}">Lenguajes en repos propios</text>
+  <text x="28" y="84" font-family="PDisplay" font-weight="800" font-size="36" fill="${theme.ink}" letter-spacing="-0.8">${escapeXml(top.name)}</text>
+  <text x="${28 + top.name.length * 20}" y="84" font-family="PDisplay" font-weight="700" font-size="28" fill="${theme.muted}">${top.pct}%</text>
+  <defs><clipPath id="lb"><rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="8"/></clipPath></defs>
+  <rect x="${barX}" y="${barY}" width="${barW}" height="${barH}" rx="8" fill="${theme.track}"/>
+  <g clip-path="url(#lb)">${segs}</g>
   ${legend}
 `;
-
-  return svgShell({
-    width,
-    height,
-    themeName,
+  return svgCard({
+    width: w,
+    height: h,
     theme,
     title: `Lenguaje principal: ${top.name}`,
-    aria: `Lenguajes: ${langs.map((l) => l.name).join(", ")}`,
     body,
+    bg: theme.surface,
   });
 }
 
-function renderSectionHeader(themeName, theme, title, note) {
-  const width = 900;
-  const height = 64;
+function renderRapifas(theme) {
+  const w = ROW;
+  const h = 300;
+  const img = IMAGES["rapifas-wide"].toString("base64");
   const body = `
-  <circle cx="36" cy="32" r="5" fill="${theme.accent}"/>
-  <text x="52" y="38" font-family="${FONT_SANS}" font-size="22" font-weight="700" fill="${theme.text}">${escapeXml(title)}</text>
-  ${
-    note
-      ? `<text x="872" y="38" text-anchor="end" font-family="${FONT_MONO}" font-size="12" fill="${theme.faint}">${escapeXml(note)}</text>`
-      : ""
-  }
+  <defs>
+    <clipPath id="rapImg"><rect x="28" y="28" width="420" height="244" rx="18"/></clipPath>
+  </defs>
+  <image x="28" y="28" width="420" height="244" clip-path="url(#rapImg)" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${img}"/>
+  <rect x="28" y="28" width="420" height="244" rx="18" fill="none" stroke="${theme.border}"/>
+
+  <text x="480" y="72" font-family="PDisplay" font-weight="800" font-size="34" fill="${theme.ink}" letter-spacing="-0.8">Rapifas Courier</text>
+  <text x="480" y="108" font-family="PDisplay" font-weight="600" font-size="18" fill="${theme.ink}">1.000–3.000 envíos al mes</text>
+
+  <text x="480" y="148" font-family="PBody" font-size="14" fill="${theme.muted}">Plataforma de courier con web, API,</text>
+  <text x="480" y="168" font-family="PBody" font-size="14" fill="${theme.muted}">operación y app móvil.</text>
+  <text x="480" y="196" font-family="PBody" font-size="14" fill="${theme.muted}">145 operadores, cerca de 1.500 usuarios</text>
+  <text x="480" y="216" font-family="PBody" font-size="14" fill="${theme.muted}">OCR con ML Kit + Gemini API</text>
+
+  <g transform="translate(480, 258)">
+    ${icon("react", 0, 0, 16)}
+    ${icon("typescript", 28, 0, 16)}
+    ${icon("nestjs", 56, 0, 16)}
+    ${icon("firebase", 84, 0, 16)}
+    ${icon("flutter", 112, 0, 16)}
+  </g>
 `;
-  return svgShell({
-    width,
-    height,
-    themeName,
+  return svgCard({
+    width: w,
+    height: h,
     theme,
-    title,
-    aria: title,
+    title: "Rapifas Courier",
+    aria: "Rapifas Courier — 1.000 a 3.000 envíos al mes",
     body,
-    rx: 16,
+    bg: theme.surface,
   });
 }
 
-function renderProject(themeName, theme, project, index) {
-  const width = 440;
-  const height = 200;
-  const accents = [theme.accent, theme.bar, theme.accentDeep, theme.success];
-  const accent = accents[index % accents.length];
-  const lines = wrapText(project.description, 46, 2);
-  const tags = project.tags.slice(0, 4);
-
-  let tagX = 24;
-  const tagMarkup = tags
-    .map((tag) => {
-      const tw = 16 + tag.length * 7.4;
-      const g = `
-    <g transform="translate(${tagX}, 156)">
-      <rect width="${tw}" height="24" rx="8" fill="${theme.chip}" stroke="${theme.border}" stroke-width="1"/>
-      <text x="${tw / 2}" y="16" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" fill="${theme.muted}">${escapeXml(tag)}</text>
-    </g>`;
-      tagX += tw + 8;
-      return g;
-    })
-    .join("");
-
-  const badgeW = Math.min(180, 24 + project.badge.length * 7.6);
-
+function renderProjectSmall(theme, project) {
+  const w = 292;
+  const h = 268;
+  const img = IMAGES[project.image].toString("base64");
+  const lines = wrapText(project.blurb, 32, 2);
+  const accent = project.accent || theme.lime;
   const body = `
-  <rect x="0" y="0" width="${width}" height="56" rx="20" fill="${accent}" opacity="0.14"/>
-  <rect x="0" y="28" width="${width}" height="28" fill="${accent}" opacity="0.14"/>
-  <text x="24" y="36" font-family="${FONT_SANS}" font-size="28" font-weight="750" fill="${accent}">${escapeXml(project.name[0])}</text>
-  <rect x="${width - badgeW - 20}" y="16" width="${badgeW}" height="24" rx="12" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
-  <text x="${width - badgeW / 2 - 20}" y="32" text-anchor="middle" font-family="${FONT_SANS}" font-size="11" font-weight="600" fill="${theme.accentText}">${escapeXml(project.badge)}</text>
-
-  <text x="24" y="88" font-family="${FONT_SANS}" font-size="20" font-weight="700" fill="${theme.text}">${escapeXml(project.name)}</text>
-  <text x="24" y="112" font-family="${FONT_MONO}" font-size="12" fill="${theme.accentText}">${escapeXml(project.metric)}</text>
+  <defs>
+    <clipPath id="img-${project.key}"><rect x="20" y="28" width="252" height="110" rx="14"/></clipPath>
+  </defs>
+  <rect x="20" y="18" width="40" height="6" rx="3" fill="${accent}"/>
+  <image x="20" y="28" width="252" height="110" clip-path="url(#img-${project.key})" preserveAspectRatio="xMidYMid slice" href="data:image/jpeg;base64,${img}"/>
+  <text x="20" y="168" font-family="PDisplay" font-weight="700" font-size="18" fill="${theme.ink}">${escapeXml(project.name)}</text>
+  <text x="20" y="190" font-family="PBody" font-weight="600" font-size="12" fill="${theme.muted}">${escapeXml(project.metric)}</text>
   ${lines
     .map(
       (line, i) =>
-        `<text x="24" y="${134 + i * 16}" font-family="${FONT_SANS}" font-size="13" fill="${theme.muted}">${escapeXml(line)}</text>`,
+        `<text x="20" y="${214 + i * 16}" font-family="PBody" font-size="12" fill="${theme.faint}">${escapeXml(line)}</text>`,
     )
-    .join("\n  ")}
-  ${tagMarkup}
+    .join("")}
+  <g transform="translate(20, 244)">
+    ${project.icons.map((slug, i) => icon(slug, i * 24, 0, 14)).join("")}
+  </g>
 `;
-
-  return svgShell({
-    width,
-    height,
-    themeName,
+  return svgCard({
+    width: w,
+    height: h,
     theme,
     title: project.name,
-    aria: `${project.name}: ${project.description}`,
+    aria: `${project.name}: ${project.blurb}`,
     body,
+    bg: theme.surface,
+    rx: 24,
   });
 }
 
-function renderBuildingNow(themeName, theme, project) {
-  const width = 900;
-  const height = 168;
-  const lines = wrapText(project.description, 92, 2);
-  let tagX = 28;
-  const tagMarkup = project.tags
-    .map((tag) => {
-      const tw = 16 + tag.length * 7.4;
-      const g = `
-    <g transform="translate(${tagX}, 124)">
-      <rect width="${tw}" height="24" rx="8" fill="${theme.chip}" stroke="${theme.border}" stroke-width="1"/>
-      <text x="${tw / 2}" y="16" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" fill="${theme.muted}">${escapeXml(tag)}</text>
-    </g>`;
-      tagX += tw + 8;
-      return g;
-    })
-    .join("");
-
-  const body = `
-  <rect x="0" y="0" width="8" height="${height}" fill="${theme.warn}"/>
-  <text x="28" y="36" font-family="${FONT_SANS}" font-size="12" font-weight="600" fill="${theme.warn}">Construyendo ahora · Open source</text>
-  <text x="28" y="68" font-family="${FONT_SANS}" font-size="24" font-weight="750" fill="${theme.text}">${escapeXml(project.name)}</text>
-  <rect x="720" y="48" width="152" height="26" rx="13" fill="${theme.accentSoft}"/>
-  <text x="796" y="65" text-anchor="middle" font-family="${FONT_SANS}" font-size="11" font-weight="600" fill="${theme.accentText}">${escapeXml(project.badge)}</text>
-  ${lines
-    .map(
-      (line, i) =>
-        `<text x="28" y="${96 + i * 16}" font-family="${FONT_SANS}" font-size="13" fill="${theme.muted}">${escapeXml(line)}</text>`,
-    )
-    .join("\n  ")}
-  ${tagMarkup}
-`;
-
-  return svgShell({
-    width,
-    height,
-    themeName,
-    theme,
-    title: `${project.name} — en desarrollo`,
-    aria: project.description,
-    body,
-  });
-}
-
-function renderExperience(themeName, theme) {
-  const width = 900;
-  const height = 240;
+function renderExperience(theme) {
+  const w = 540;
+  const h = 280;
   const rows = [
     {
-      title: "Desarrollador Full-Stack",
-      detail: "Rapifas Courier · productos en producción de extremo a extremo",
+      title: "Rapifas Courier",
+      detail: "Full-Stack desde 2021. Líder TIC desde 2024.",
     },
     {
-      title: "Creador",
-      detail: "Vlocs e idCode · SaaS logístico y software a medida",
+      title: "Vlocs e idCode",
+      detail: "Los fundé para logística SaaS y proyectos a medida.",
     },
     {
-      title: "Formación",
-      detail: "Tecnologías de la Información — UTPL (en curso)",
+      title: "Antes",
+      detail: "SmartMenu, Markapp y Prendho (UTPL).",
+    },
+    {
+      title: "Estudio",
+      detail: "Tecnologías de la Información en la UTPL.",
     },
   ];
-
-  const rowMarkup = rows
+  const list = rows
     .map((row, i) => {
-      const y = 64 + i * 52;
+      const y = 68 + i * 48;
       return `
-  <circle cx="36" cy="${y + 4}" r="5" fill="${theme.accent}"/>
-  ${i < rows.length - 1 ? `<line x1="36" y1="${y + 12}" x2="36" y2="${y + 48}" stroke="${theme.border}" stroke-width="1.5"/>` : ""}
-  <text x="56" y="${y + 2}" font-family="${FONT_SANS}" font-size="15" font-weight="700" fill="${theme.text}">${escapeXml(row.title)}</text>
-  <text x="56" y="${y + 22}" font-family="${FONT_SANS}" font-size="13" fill="${theme.muted}">${escapeXml(row.detail)}</text>`;
+  <circle cx="32" cy="${y}" r="4" fill="${theme.lime}"/>
+  ${i < rows.length - 1 ? `<line x1="32" y1="${y + 8}" x2="32" y2="${y + 40}" stroke="${theme.border}" stroke-width="1.5"/>` : ""}
+  <text x="52" y="${y + 1}" font-family="PBody" font-weight="600" font-size="14" fill="${theme.ink}">${escapeXml(row.title)}</text>
+  <text x="52" y="${y + 20}" font-family="PBody" font-size="13" fill="${theme.muted}">${escapeXml(row.detail)}</text>`;
     })
     .join("");
-
   const body = `
-  <text x="28" y="34" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="${theme.muted}">Experiencia y formación</text>
-  ${rowMarkup}
-  <text x="28" y="226" font-family="${FONT_SANS}" font-size="12" fill="${theme.faint}">Enfoque: productos reales, entrega continua y ownership de extremo a extremo.</text>
-`;
-
-  return svgShell({
-    width,
-    height,
-    themeName,
-    theme,
-    title: "Experiencia y formación",
-    aria: "Experiencia Full-Stack, Vlocs, idCode y formación UTPL",
-    body,
-  });
-}
-
-function renderFocus(themeName, theme) {
-  const width = 900;
-  const height = 210;
-  const points = [
-    "Herramientas de IA en el flujo diario de desarrollo y revisión.",
-    "Configuración de harnesses y entornos para agentes autónomos.",
-    "Prototipado rápido asistido por IA, con criterio de producto.",
-    "Integración de Gemini API en productos y automatizaciones reales.",
-  ];
-
-  const list = points
-    .map((p, i) => {
-      const y = 78 + i * 28;
-      return `
-  <rect x="28" y="${y - 12}" width="8" height="8" rx="2" fill="${theme.accent}"/>
-  <text x="48" y="${y - 4}" font-family="${FONT_SANS}" font-size="14" fill="${theme.text}">${escapeXml(p)}</text>`;
-    })
-    .join("");
-
-  const body = `
-  <text x="28" y="36" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="${theme.muted}">Cómo trabajo · IA en el flujo</text>
-  <text x="28" y="58" font-family="${FONT_SANS}" font-size="15" fill="${theme.muted}">Experiencia práctica aplicando IA al desarrollo, no solo como consumidor.</text>
+  <text x="28" y="40" font-family="PBody" font-weight="600" font-size="13" fill="${theme.muted}">Experiencia</text>
   ${list}
 `;
-
-  return svgShell({
-    width,
-    height,
-    themeName,
+  return svgCard({
+    width: w,
+    height: h,
     theme,
-    title: "Cómo trabajo — experiencia con IA",
-    aria: "Experiencia práctica con IA, harnesses de agentes y Gemini API",
+    title: "Experiencia",
     body,
+    bg: theme.surface,
   });
 }
 
-function renderStack(themeName, theme) {
-  const width = 900;
-  const height = 300;
-  let body = `
-  <text x="28" y="36" font-family="${FONT_SANS}" font-size="13" font-weight="600" fill="${theme.muted}">Stack tecnológico</text>`;
+function renderPhonebox(theme) {
+  const w = ROW;
+  const h = 168;
+  const body = `
+  <text x="44" y="48" font-family="PBody" font-weight="600" font-size="12" fill="${theme.onLime}" opacity="0.7">Open source, todavía en desarrollo</text>
+  <text x="44" y="84" font-family="PDisplay" font-weight="800" font-size="28" fill="${theme.onLime}" letter-spacing="-0.6">PhoneBox v2</text>
+  <rect x="720" y="58" width="148" height="28" rx="14" fill="${theme.ink}"/>
+  <text x="794" y="77" text-anchor="middle" font-family="PBody" font-weight="600" font-size="12" fill="${theme.butter}">MIT, WIP</text>
+  <text x="44" y="116" font-family="PBody" font-size="14" fill="${theme.onLime}" opacity="0.8">Mando remoto de macOS desde el teléfono, tipo Steam Deck.</text>
+  <text x="44" y="138" font-family="PBody" font-size="14" fill="${theme.onLime}" opacity="0.8">Rust ligero, protocolo versionado por WebSocket en LAN.</text>
+  <g transform="translate(700, 120)">
+    ${icon("rust", 0, 0, 16, theme.onLime)}
+    ${icon("apple", 28, 0, 16, theme.onLime)}
+  </g>
+`;
+  return svgCard({
+    width: w,
+    height: h,
+    theme,
+    title: "PhoneBox v2",
+    aria: "PhoneBox v2 — mando remoto de macOS, MIT, en desarrollo",
+    body,
+    bg: theme.butter,
+    stroke: false,
+  });
+}
 
-  STACK_CATEGORIES.forEach((cat, ci) => {
-    const col = ci % 2;
-    const row = Math.floor(ci / 2);
-    const x = 28 + col * 440;
-    const y = 56 + row * 118;
-    body += `
-  <text x="${x}" y="${y + 16}" font-family="${FONT_SANS}" font-size="14" font-weight="700" fill="${theme.accentText}">${escapeXml(cat.title)}</text>`;
-    let chipX = x;
-    let chipY = y + 32;
-    cat.items.forEach((item) => {
-      const tw = 18 + item.length * 7.1;
-      if (chipX + tw > x + 410) {
-        chipX = x;
-        chipY += 34;
+function renderStack(theme) {
+  const w = ROW;
+  const h = 250;
+  const groups = [
+    {
+      title: "Frontend",
+      items: [
+        ["react", "React"],
+        ["typescript", "TypeScript"],
+        ["javascript", "JavaScript"],
+        ["vite", "Vite"],
+        ["html5", "HTML5"],
+        ["css3", "CSS3"],
+      ],
+    },
+    {
+      title: "Mobile",
+      items: [
+        ["flutter", "Flutter"],
+        ["dart", "Dart"],
+      ],
+    },
+    {
+      title: "Backend y cloud",
+      items: [
+        ["nodedotjs", "Node.js"],
+        ["nestjs", "NestJS"],
+        ["express", "Express"],
+        ["firebase", "Firebase"],
+        ["amazonaws", "AWS"],
+      ],
+    },
+    {
+      title: "IA y pagos",
+      items: [
+        ["googlegemini", "Gemini"],
+        ["paypal", "PayPal"],
+      ],
+      textOnly: ["Payphone", "Scrum"],
+    },
+  ];
+
+  let body = `<text x="28" y="40" font-family="PBody" font-weight="600" font-size="13" fill="${theme.muted}">Stack</text>`;
+  groups.forEach((g, gi) => {
+    const col = gi % 2;
+    const row = Math.floor(gi / 2);
+    const x0 = 28 + col * 440;
+    const y0 = 64 + row * 90;
+    body += `<text x="${x0}" y="${y0}" font-family="PBody" font-weight="600" font-size="13" fill="${theme.ink}">${escapeXml(g.title)}</text>`;
+    let x = x0;
+    let y = y0 + 18;
+    for (const [slug, label] of g.items) {
+      const tw = 40 + label.length * 7.2;
+      if (x + tw > x0 + 410) {
+        x = x0;
+        y += 36;
+      }
+      const iconFill =
+        theme.name === "dark" && (slug === "express" || slug === "rust" || slug === "apple" || slug === "github")
+          ? theme.onDark
+          : BRAND[slug];
+      body += `
+  <g transform="translate(${x}, ${y})">
+    <rect width="${tw}" height="28" rx="10" fill="${theme.page}" stroke="${theme.border}"/>
+    ${icon(slug, 8, 5, 16, iconFill)}
+    <text x="30" y="18" font-family="PBody" font-size="12" fill="${theme.ink}">${escapeXml(label)}</text>
+  </g>`;
+      x += tw + 8;
+    }
+    for (const label of g.textOnly || []) {
+      const tw = 20 + label.length * 7.2;
+      if (x + tw > x0 + 410) {
+        x = x0;
+        y += 36;
       }
       body += `
-  <g transform="translate(${chipX}, ${chipY})">
-    <rect width="${tw}" height="26" rx="8" fill="${theme.surface}" stroke="${theme.border}" stroke-width="1"/>
-    <text x="${tw / 2}" y="17" text-anchor="middle" font-family="${FONT_MONO}" font-size="11" fill="${theme.text}">${escapeXml(item)}</text>
+  <g transform="translate(${x}, ${y})">
+    <rect width="${tw}" height="28" rx="10" fill="${theme.page}" stroke="${theme.border}"/>
+    <text x="${tw / 2}" y="18" text-anchor="middle" font-family="PBody" font-size="12" fill="${theme.ink}">${escapeXml(label)}</text>
   </g>`;
-      chipX += tw + 8;
-    });
+      x += tw + 8;
+    }
   });
 
-  return svgShell({
-    width,
-    height,
-    themeName,
+  return svgCard({
+    width: w,
+    height: h,
     theme,
     title: "Stack tecnológico",
-    aria: "Stack: React, TypeScript, Flutter, NestJS, Firebase, AWS, Gemini",
     body,
+    bg: theme.surface,
   });
 }
 
-function renderContact(themeName, theme, contact) {
-  const width = 214;
-  const height = 88;
-  const handleSize = contact.handle.length > 22 ? 10 : 11;
-  const handle = contact.handle.length > 28
-    ? `${contact.handle.slice(0, 26)}…`
-    : contact.handle;
+function renderContact(theme, contact) {
+  const w = 214;
+  const h = 80;
+  const handle =
+    contact.handle.length > 26 ? `${contact.handle.slice(0, 24)}…` : contact.handle;
   const body = `
-  <text x="18" y="34" font-family="${FONT_SANS}" font-size="16" font-weight="700" fill="${theme.text}">${escapeXml(contact.label)}</text>
-  <text x="18" y="58" font-family="${FONT_MONO}" font-size="${handleSize}" fill="${theme.muted}">${escapeXml(handle)}</text>
-  <circle cx="186" cy="28" r="10" fill="${theme.accentSoft}"/>
-  <path d="M182 28h8M186 24l4 4-4 4" stroke="${theme.accentText}" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  ${icon(contact.icon, 22, 28, 18, theme.name === "dark" ? theme.onDark : BRAND[contact.icon] || theme.ink)}
+  <text x="52" y="36" font-family="PBody" font-weight="600" font-size="14" fill="${theme.ink}">${escapeXml(contact.label)}</text>
+  <text x="52" y="56" font-family="PBody" font-size="11" fill="${theme.muted}">${escapeXml(handle)}</text>
+  ${arrowCircle(186, 40, 11, theme.lime, theme.onLime)}
 `;
-  return svgShell({
-    width,
-    height,
-    themeName,
+  return svgCard({
+    width: w,
+    height: h,
     theme,
     title: contact.label,
     aria: `${contact.label}: ${contact.handle}`,
     body,
-    rx: 16,
-  });
-}
-
-function renderFooter(themeName, theme) {
-  const width = 900;
-  const height = 96;
-  const body = `
-  <text x="36" y="42" font-family="${FONT_SANS}" font-size="22" font-weight="700" fill="${theme.loudFg}">¿Construimos algo juntos?</text>
-  <text x="36" y="68" font-family="${FONT_SANS}" font-size="14" fill="${theme.loudSub}">Abierto a roles remotos en LATAM · producto, API y entrega</text>
-  <rect x="720" y="30" width="144" height="36" rx="18" fill="${theme.loudAccent}"/>
-  <text x="792" y="53" text-anchor="middle" font-family="${FONT_SANS}" font-size="13" font-weight="700" fill="${theme.loudBg}">Contactar</text>
-`;
-  return svgShell({
-    width,
-    height,
-    themeName,
-    theme,
-    title: "Contacto",
-    aria: "Disponible para trabajo remoto en LATAM",
-    body,
-    loud: true,
+    bg: theme.surface,
+    rx: 20,
+    faces: ["body"],
   });
 }
 
 async function writeSvg(name, content) {
-  const path = join(ASSETS, name);
-  await writeFile(path, content, "utf8");
-  console.log(`✓ ${name}`);
+  await writeFile(join(ASSETS, name), content, "utf8");
+  console.log(`✓ ${name} (${(Buffer.byteLength(content) / 1024).toFixed(1)} KB)`);
 }
 
 async function main() {
-  console.log(`Generando perfil para @${USERNAME}...`);
+  console.log(`Generando perfil editorial para @${USERNAME}...`);
+  await loadAssets();
   const stats = await collectStats();
   await mkdir(ASSETS, { recursive: true });
 
+  const projects = [
+    {
+      key: "vlocs",
+      name: "Vlocs",
+      metric: "2 clientes de pago",
+      blurb: "SaaS logístico multi-tenant para couriers.",
+      image: "vlocs-card",
+      icons: ["react", "typescript", "firebase", "amazonaws"],
+      accent: PAL.lime,
+    },
+    {
+      key: "idcode",
+      name: "idCode",
+      metric: "4 proyectos a medida",
+      blurb: "Web y apps móviles para clientes reales.",
+      image: "idcode-card",
+      icons: ["react", "nodedotjs", "flutter"],
+      accent: PAL.pink,
+    },
+    {
+      key: "atenea",
+      name: "Atenea",
+      metric: "Certificaciones",
+      blurb: "Plataforma web de certificaciones en vivo.",
+      image: "atenea-card",
+      icons: ["react", "firebase"],
+      accent: PAL.butter,
+    },
+  ];
+
+  const contacts = [
+    {
+      key: "linkedin",
+      label: "LinkedIn",
+      handle: "santiagomorenoecl",
+      icon: "linkedin",
+    },
+    {
+      key: "email",
+      label: "Email",
+      handle: "santiago.moreno52@gmail.com",
+      icon: "gmail",
+    },
+    { key: "vlocs", label: "Vlocs", handle: "vlocs.ec", icon: "github" },
+    { key: "idcode", label: "idCode", handle: "idcode.ec", icon: "github" },
+  ];
+
   for (const [themeName, theme] of Object.entries(THEMES)) {
-    await writeSvg(`hero-${themeName}.svg`, renderHero(themeName, theme));
-    await writeSvg(
-      `activity-${themeName}.svg`,
-      renderActivity(themeName, theme, stats),
-    );
-    await writeSvg(
-      `trend-${themeName}.svg`,
-      renderTrend(themeName, theme, stats),
-    );
-    await writeSvg(
-      `languages-${themeName}.svg`,
-      renderLanguages(themeName, theme, stats),
-    );
-    await writeSvg(
-      `h-projects-${themeName}.svg`,
-      renderSectionHeader(
-        themeName,
-        theme,
-        "Proyectos en producción",
-        "4 productos · clic para abrir",
-      ),
-    );
-    for (let i = 0; i < PROJECTS.length; i += 1) {
-      const p = PROJECTS[i];
+    // Fix focus card: rewrite properly without hacky replace
+    await writeSvg(`hero-${themeName}.svg`, renderHero(theme));
+    await writeSvg(`activity-${themeName}.svg`, renderActivity(theme, stats));
+    await writeSvg(`trend-${themeName}.svg`, renderTrend(theme, stats));
+    await writeSvg(`languages-${themeName}.svg`, renderLanguages(theme, stats));
+    await writeSvg(`project-rapifas-${themeName}.svg`, renderRapifas(theme));
+    for (const p of projects) {
       await writeSvg(
         `project-${p.key}-${themeName}.svg`,
-        renderProject(themeName, theme, p, i),
+        renderProjectSmall(theme, p),
       );
     }
-    await writeSvg(
-      `building-${themeName}.svg`,
-      renderBuildingNow(themeName, theme, BUILDING_NOW),
-    );
-    await writeSvg(
-      `experience-${themeName}.svg`,
-      renderExperience(themeName, theme),
-    );
-    await writeSvg(`focus-${themeName}.svg`, renderFocus(themeName, theme));
-    await writeSvg(`stack-${themeName}.svg`, renderStack(themeName, theme));
-    await writeSvg(
-      `h-connect-${themeName}.svg`,
-      renderSectionHeader(themeName, theme, "Contacto", "LATAM remoto"),
-    );
-    for (const c of CONTACTS) {
+    await writeSvg(`experience-${themeName}.svg`, renderExperience(theme));
+    await writeSvg(`focus-${themeName}.svg`, renderFocusFixed(theme));
+    await writeSvg(`building-${themeName}.svg`, renderPhonebox(theme));
+    await writeSvg(`stack-${themeName}.svg`, renderStack(theme));
+    for (const c of contacts) {
       await writeSvg(
         `contact-${c.key}-${themeName}.svg`,
-        renderContact(themeName, theme, c),
+        renderContact(theme, c),
       );
     }
-    await writeSvg(`footer-${themeName}.svg`, renderFooter(themeName, theme));
+
+    // legacy aliases
+    await writeSvg(`banner-${themeName}.svg`, renderHero(theme));
+    await writeSvg(`stats-${themeName}.svg`, renderActivity(theme, stats));
   }
 
-  // Compatibilidad: mantener nombres legacy apuntando al nuevo hero/activity
-  await writeSvg(`banner-light.svg`, renderHero("light", THEMES.light));
-  await writeSvg(`banner-dark.svg`, renderHero("dark", THEMES.dark));
-  await writeSvg(
-    `stats-light.svg`,
-    renderActivity("light", THEMES.light, stats),
-  );
-  await writeSvg(`stats-dark.svg`, renderActivity("dark", THEMES.dark, stats));
-
-  await writeFile(
-    join(ASSETS, "stats.json"),
-    `${JSON.stringify(stats, null, 2)}\n`,
-    "utf8",
-  );
+  await writeFile(join(ASSETS, "stats.json"), `${JSON.stringify(stats, null, 2)}\n`);
   console.log("✓ stats.json");
   console.log(
-    `Stats: contrib=${stats.contributions}, streak=${stats.streaks?.current}/${stats.streaks?.longest}, langs=${stats.languages.map((l) => l.name).join(",")}`,
+    `contrib=${stats.contributions} streak=${stats.streaks.current}/${stats.streaks.longest} langs=${stats.languages.map((l) => l.name).join(",")}`,
   );
+}
+
+function renderFocusFixed(theme) {
+  const w = 348;
+  const h = 280;
+  const ink = theme.onDark;
+  const points = [
+    "IA todos los días para escribir y revisar código.",
+    "Harnesses y entornos para agentes cuando hace falta.",
+    "Prototipo rápido con criterio de producto.",
+    "Gemini API en Rapifas (OCR de documentos).",
+  ];
+  const list = points
+    .map((p, i) => {
+      const y = 78 + i * 42;
+      const lines = wrapText(p, 34, 2);
+      return `
+  <rect x="28" y="${y - 10}" width="8" height="8" rx="2" fill="${theme.lime}"/>
+  ${lines
+    .map(
+      (line, j) =>
+        `<text x="48" y="${y - 2 + j * 16}" font-family="PBody" font-size="13" fill="${ink}">${escapeXml(line)}</text>`,
+    )
+    .join("")}`;
+    })
+    .join("");
+  const body = `
+  <text x="28" y="40" font-family="PBody" font-weight="600" font-size="13" fill="${theme.lime}">IA en mi flujo</text>
+  <text x="28" y="62" font-family="PBody" font-size="12" fill="${theme.faint}">Cómo la uso de verdad</text>
+  ${list}
+`;
+  return svgCard({
+    width: w,
+    height: h,
+    theme,
+    title: "IA en el flujo",
+    body,
+    bg: theme.dark,
+    stroke: false,
+  });
 }
 
 main().catch((error) => {
