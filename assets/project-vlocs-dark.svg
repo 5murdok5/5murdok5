@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200" role="img" aria-label="Vlocs: Logística para couriers. React, TypeScript, Firebase y AWS.">
+  <title>Vlocs</title>
+  <defs>
+    <linearGradient id="bg-dark-Vlocs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+    <style><![CDATA[
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; r: 5; }
+        50% { opacity: 0.35; r: 9; }
+      }
+      .fadein { animation: fadein 0.8s ease-out both; }
+      @keyframes fadein {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    ]]></style>
+  </defs>
+  <rect width="440" height="200" rx="20" fill="#0D1117"/>
+  <rect x="1" y="1" width="438" height="198" rx="19" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <rect x="0" y="0" width="440" height="56" rx="20" fill="#14B8A6" opacity="0.14"/>
+  <rect x="0" y="28" width="440" height="28" fill="#14B8A6" opacity="0.14"/>
+  <text x="24" y="36" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="750" fill="#14B8A6">V</text>
+  <rect x="297.2" y="16" width="122.8" height="24" rx="12" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+  <text x="358.6" y="32" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#5EEAD4">En producción</text>
+
+  <text x="24" y="88" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#E6EDF3">Vlocs</text>
+  <text x="24" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5EEAD4">SaaS multi-tenant</text>
+  <text x="24" y="134" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">Logística para couriers. React, TypeScript,</text>
+  <text x="24" y="150" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#8B949E">Firebase y AWS.</text>
+  
+    <g transform="translate(24, 156)">
+      <rect width="53" height="24" rx="8" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+      <text x="26.5" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8B949E">React</text>
+    </g>
+    <g transform="translate(85, 156)">
+      <rect width="90" height="24" rx="8" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+      <text x="45" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8B949E">TypeScript</text>
+    </g>
+    <g transform="translate(183, 156)">
+      <rect width="75.2" height="24" rx="8" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+      <text x="37.6" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8B949E">Firebase</text>
+    </g>
+    <g transform="translate(266.2, 156)">
+      <rect width="38.2" height="24" rx="8" fill="#21262D" stroke="#30363D" stroke-width="1"/>
+      <text x="19.1" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8B949E">AWS</text>
+    </g>
+
+</svg>

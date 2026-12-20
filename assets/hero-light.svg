@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280" role="img" aria-label="Santiago Moreno, Desarrollador Full-Stack, Loja, Ecuador">
+  <title>Santiago Moreno — Desarrollador Full-Stack</title>
+  <defs>
+    <linearGradient id="bg-light-SantiagoMor" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1623"/>
+      <stop offset="100%" stop-color="#0B1623"/>
+    </linearGradient>
+    <style><![CDATA[
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; r: 5; }
+        50% { opacity: 0.35; r: 9; }
+      }
+      .fadein { animation: fadein 0.8s ease-out both; }
+      @keyframes fadein {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    ]]></style>
+  </defs>
+  <rect width="900" height="280" rx="20" fill="#0B1623"/>
+  
+
+  <defs>
+    <linearGradient id="heroAccent-light" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#0D9488" stop-opacity="0.2"/>
+    </linearGradient>
+    <pattern id="heroGrid-light" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#2DD4BF" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="280" rx="20" fill="#0B1623"/>
+  <rect width="900" height="280" rx="20" fill="url(#heroGrid-light)"/>
+  <circle cx="780" cy="40" r="120" fill="#2DD4BF" opacity="0.12"/>
+  <circle cx="860" cy="220" r="90" fill="#0D9488" opacity="0.1"/>
+  <rect x="700" y="56" width="160" height="168" rx="16" fill="none" stroke="#2DD4BF" stroke-opacity="0.35" stroke-width="1.5"/>
+  <rect x="724" y="80" width="56" height="6" rx="3" fill="#2DD4BF"/>
+  <rect x="724" y="104" width="112" height="8" rx="4" fill="#F4F7FA" opacity="0.15"/>
+  <rect x="724" y="124" width="88" height="8" rx="4" fill="#F4F7FA" opacity="0.12"/>
+  <rect x="724" y="156" width="36" height="36" rx="10" fill="#2DD4BF" opacity="0.25"/>
+  <rect x="772" y="156" width="36" height="36" rx="10" fill="#2DD4BF" opacity="0.18"/>
+  <rect x="820" y="156" width="36" height="36" rx="10" fill="#2DD4BF" opacity="0.12"/>
+  <rect x="724" y="208" width="112" height="28" rx="8" fill="#2DD4BF" opacity="0.85"/>
+
+  <g class="fadein">
+    <rect x="36" y="36" width="360" height="32" rx="16" fill="#2DD4BF" opacity="0.16"/>
+    <circle cx="56" cy="52" r="5" fill="#2DD4BF"/>
+    <circle class="pulse" cx="56" cy="52" r="5" fill="#2DD4BF" opacity="0.5"/>
+    <text x="72" y="57" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#2DD4BF">Disponible para trabajo remoto · Loja, Ecuador</text>
+  </g>
+
+  <text x="36" y="118" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="42" font-weight="750" fill="#F4F7FA">Santiago Moreno</text>
+  <text x="36" y="158" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600" fill="#2DD4BF">Desarrollador Full-Stack · ~6 años</text>
+  <text x="36" y="196" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#A8B8C8">Productos web y móviles en producción · ownership de extremo a extremo</text>
+  <text x="36" y="228" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#A8B8C8">React · TypeScript · NestJS · Firebase · AWS · Flutter · Gemini</text>
+  <rect x="36" y="248" width="96" height="3" rx="1.5" fill="url(#heroAccent-light)"/>
+  <text x="144" y="253" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#A8B8C8">@5murdok5</text>
+
+</svg>

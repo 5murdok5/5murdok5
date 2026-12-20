@@ -12,6 +12,7 @@ on:
       - "scripts/generate-profile.mjs"
       - "package.json"
       - ".github/workflows/update-profile.yml"
+      - "README.md"
 
 permissions:
   contents: write
@@ -23,6 +24,7 @@ concurrency:
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -37,14 +39,27 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/generate-profile.mjs
 
+      - name: Generate contribution snake (light + dark)
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            assets/snake-light.svg
+            assets/snake-dark.svg?palette=github-dark&color_snake=#2DD4BF
+
       - name: Commit changes if needed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/
+          git add assets/ README.md
           if git diff --staged --quiet; then
             echo "Sin cambios en assets/"
             exit 0
           fi
-          git commit -m "chore(profile): actualizar SVGs de estadísticas"
+          git commit -m "chore(profile): actualizar SVGs y serpiente de contribuciones"
+          for i in 1 2 3; do
+            git push && exit 0
+            echo "Push falló, rebase (intento $i)..."
+            git pull --rebase
+          done
           git push

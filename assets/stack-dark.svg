@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Stack: React, TypeScript, Flutter, NestJS, Firebase, AWS, Gemini">
+  <title>Stack tecnológico</title>
+  <defs>
+    <linearGradient id="bg-dark-Stacktecnol" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+    <style><![CDATA[
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; r: 5; }
+        50% { opacity: 0.35; r: 9; }
+      }
+      .fadein { animation: fadein 0.8s ease-out both; }
+      @keyframes fadein {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    ]]></style>
+  </defs>
+  <rect width="900" height="300" rx="20" fill="#0D1117"/>
+  <rect x="1" y="1" width="898" height="298" rx="19" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <text x="28" y="36" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#8B949E">Stack tecnológico</text>
+  <text x="28" y="72" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5EEAD4">Frontend</text>
+  <g transform="translate(28, 88)">
+    <rect width="53.5" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="26.75" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">React</text>
+  </g>
+  <g transform="translate(89.5, 88)">
+    <rect width="89" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="44.5" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">TypeScript</text>
+  </g>
+  <g transform="translate(186.5, 88)">
+    <rect width="89" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="44.5" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">JavaScript</text>
+  </g>
+  <g transform="translate(283.5, 88)">
+    <rect width="46.4" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="23.2" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Vite</text>
+  </g>
+  <g transform="translate(337.9, 88)">
+    <rect width="53.5" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="26.75" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">HTML5</text>
+  </g>
+  <g transform="translate(28, 122)">
+    <rect width="46.4" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="23.2" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">CSS3</text>
+  </g>
+  <text x="468" y="72" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5EEAD4">Mobile</text>
+  <g transform="translate(468, 88)">
+    <rect width="67.69999999999999" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="33.849999999999994" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Flutter</text>
+  </g>
+  <g transform="translate(543.7, 88)">
+    <rect width="46.4" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="23.2" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Dart</text>
+  </g>
+  <text x="28" y="190" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5EEAD4">Backend &amp; Cloud</text>
+  <g transform="translate(28, 206)">
+    <rect width="67.69999999999999" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="33.849999999999994" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Node.js</text>
+  </g>
+  <g transform="translate(103.69999999999999, 206)">
+    <rect width="60.599999999999994" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="30.299999999999997" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">NestJS</text>
+  </g>
+  <g transform="translate(172.29999999999998, 206)">
+    <rect width="67.69999999999999" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="33.849999999999994" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Express</text>
+  </g>
+  <g transform="translate(247.99999999999997, 206)">
+    <rect width="74.8" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="37.4" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Firebase</text>
+  </g>
+  <g transform="translate(330.79999999999995, 206)">
+    <rect width="96.1" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="48.05" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">AWS Amplify</text>
+  </g>
+  <g transform="translate(28, 240)">
+    <rect width="60.599999999999994" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="30.299999999999997" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Lambda</text>
+  </g>
+  <g transform="translate(96.6, 240)">
+    <rect width="74.8" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="37.4" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">DynamoDB</text>
+  </g>
+  <text x="468" y="190" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="700" fill="#5EEAD4">IA, pagos &amp; método</text>
+  <g transform="translate(468, 206)">
+    <rect width="89" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="44.5" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Gemini API</text>
+  </g>
+  <g transform="translate(565, 206)">
+    <rect width="160" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="80" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Harnesses de agentes</text>
+  </g>
+  <g transform="translate(468, 240)">
+    <rect width="145.8" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="72.9" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Prototipado con IA</text>
+  </g>
+  <g transform="translate(621.8, 240)">
+    <rect width="74.8" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="37.4" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Payphone</text>
+  </g>
+  <g transform="translate(704.5999999999999, 240)">
+    <rect width="60.599999999999994" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="30.299999999999997" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">PayPal</text>
+  </g>
+  <g transform="translate(773.1999999999999, 240)">
+    <rect width="53.5" height="26" rx="8" fill="#161B22" stroke="#30363D" stroke-width="1"/>
+    <text x="26.75" y="17" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#E6EDF3">Scrum</text>
+  </g>
+</svg>

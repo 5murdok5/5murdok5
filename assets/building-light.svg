@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="168" viewBox="0 0 900 168" role="img" aria-label="Mando remoto de macOS desde el teléfono (estilo Steam Deck). Arquitectura ligera en Rust, protocolo versionado sobre WebSocket/LAN y tokens de diseño generados.">
+  <title>PhoneBox v2 — en desarrollo</title>
+  <defs>
+    <linearGradient id="bg-light-PhoneBoxv2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F7FA"/>
+      <stop offset="100%" stop-color="#E8EEF5"/>
+    </linearGradient>
+    <style><![CDATA[
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; r: 5; }
+        50% { opacity: 0.35; r: 9; }
+      }
+      .fadein { animation: fadein 0.8s ease-out both; }
+      @keyframes fadein {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    ]]></style>
+  </defs>
+  <rect width="900" height="168" rx="20" fill="#F4F7FA"/>
+  <rect x="1" y="1" width="898" height="166" rx="19" fill="none" stroke="#D5DEE8" stroke-width="1.5"/>
+
+  <rect x="0" y="0" width="8" height="168" fill="#D97706"/>
+  <text x="28" y="36" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#D97706">Construyendo ahora · Open source</text>
+  <text x="28" y="68" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="24" font-weight="750" fill="#0B1623">PhoneBox v2</text>
+  <rect x="720" y="48" width="152" height="26" rx="13" fill="#CCFBF1"/>
+  <text x="796" y="65" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F766E">En desarrollo · MIT</text>
+  <text x="28" y="96" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5A6B7D">Mando remoto de macOS desde el teléfono (estilo Steam Deck). Arquitectura ligera en Rust,</text>
+  <text x="28" y="112" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5A6B7D">protocolo versionado sobre WebSocket/LAN y tokens de diseño generados.</text>
+  
+    <g transform="translate(28, 124)">
+      <rect width="45.6" height="24" rx="8" fill="#EEF4F9" stroke="#D5DEE8" stroke-width="1"/>
+      <text x="22.8" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5A6B7D">Rust</text>
+    </g>
+    <g transform="translate(81.6, 124)">
+      <rect width="82.60000000000001" height="24" rx="8" fill="#EEF4F9" stroke="#D5DEE8" stroke-width="1"/>
+      <text x="41.300000000000004" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5A6B7D">WebSocket</text>
+    </g>
+    <g transform="translate(172.2, 124)">
+      <rect width="53" height="24" rx="8" fill="#EEF4F9" stroke="#D5DEE8" stroke-width="1"/>
+      <text x="26.5" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5A6B7D">macOS</text>
+    </g>
+    <g transform="translate(233.2, 124)">
+      <rect width="60.400000000000006" height="24" rx="8" fill="#EEF4F9" stroke="#D5DEE8" stroke-width="1"/>
+      <text x="30.200000000000003" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5A6B7D">Mobile</text>
+    </g>
+
+</svg>

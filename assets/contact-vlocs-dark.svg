@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="214" height="88" viewBox="0 0 214 88" role="img" aria-label="Vlocs: vlocs.ec">
+  <title>Vlocs</title>
+  <defs>
+    <linearGradient id="bg-dark-Vlocs" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+    <style><![CDATA[
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; r: 5; }
+        50% { opacity: 0.35; r: 9; }
+      }
+      .fadein { animation: fadein 0.8s ease-out both; }
+      @keyframes fadein {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    ]]></style>
+  </defs>
+  <rect width="214" height="88" rx="16" fill="#0D1117"/>
+  <rect x="1" y="1" width="212" height="86" rx="15" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <text x="18" y="34" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#E6EDF3">Vlocs</text>
+  <text x="18" y="58" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#8B949E">vlocs.ec</text>
+  <circle cx="186" cy="28" r="10" fill="#134E4A"/>
+  <path d="M182 28h8M186 24l4 4-4 4" stroke="#5EEAD4" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+</svg>

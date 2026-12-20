@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="210" viewBox="0 0 900 210" role="img" aria-label="Experiencia práctica con IA, harnesses de agentes y Gemini API">
+  <title>Cómo trabajo — experiencia con IA</title>
+  <defs>
+    <linearGradient id="bg-dark-Cómotrabajo" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#161B22"/>
+    </linearGradient>
+    <style><![CDATA[
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; r: 5; }
+        50% { opacity: 0.35; r: 9; }
+      }
+      .fadein { animation: fadein 0.8s ease-out both; }
+      @keyframes fadein {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    ]]></style>
+  </defs>
+  <rect width="900" height="210" rx="20" fill="#0D1117"/>
+  <rect x="1" y="1" width="898" height="208" rx="19" fill="none" stroke="#30363D" stroke-width="1.5"/>
+
+  <text x="28" y="36" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#8B949E">Cómo trabajo · IA en el flujo</text>
+  <text x="28" y="58" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#8B949E">Experiencia práctica aplicando IA al desarrollo, no solo como consumidor.</text>
+  
+  <rect x="28" y="66" width="8" height="8" rx="2" fill="#2DD4BF"/>
+  <text x="48" y="74" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3">Herramientas de IA en el flujo diario de desarrollo y revisión.</text>
+  <rect x="28" y="94" width="8" height="8" rx="2" fill="#2DD4BF"/>
+  <text x="48" y="102" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3">Configuración de harnesses y entornos para agentes autónomos.</text>
+  <rect x="28" y="122" width="8" height="8" rx="2" fill="#2DD4BF"/>
+  <text x="48" y="130" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3">Prototipado rápido asistido por IA, con criterio de producto.</text>
+  <rect x="28" y="150" width="8" height="8" rx="2" fill="#2DD4BF"/>
+  <text x="48" y="158" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#E6EDF3">Integración de Gemini API en productos y automatizaciones reales.</text>
+
+</svg>

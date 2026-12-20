@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="96" viewBox="0 0 900 96" role="img" aria-label="Disponible para trabajo remoto en LATAM">
+  <title>Contacto</title>
+  <defs>
+    <linearGradient id="bg-light-Contacto" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B1623"/>
+      <stop offset="100%" stop-color="#0B1623"/>
+    </linearGradient>
+    <style><![CDATA[
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; r: 5; }
+        50% { opacity: 0.35; r: 9; }
+      }
+      .fadein { animation: fadein 0.8s ease-out both; }
+      @keyframes fadein {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    ]]></style>
+  </defs>
+  <rect width="900" height="96" rx="20" fill="#0B1623"/>
+  
+
+  <text x="36" y="42" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#F4F7FA">¿Construimos algo juntos?</text>
+  <text x="36" y="68" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#A8B8C8">Abierto a roles remotos en LATAM · producto, API y entrega</text>
+  <rect x="720" y="30" width="144" height="36" rx="18" fill="#2DD4BF"/>
+  <text x="792" y="53" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="700" fill="#0B1623">Contactar</text>
+
+</svg>

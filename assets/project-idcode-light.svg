@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="200" viewBox="0 0 440 200" role="img" aria-label="idCode: Desarrollo de plataformas web y aplicaciones móviles.">
+  <title>idCode</title>
+  <defs>
+    <linearGradient id="bg-light-idCode" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F7FA"/>
+      <stop offset="100%" stop-color="#E8EEF5"/>
+    </linearGradient>
+    <style><![CDATA[
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; r: 5; }
+        50% { opacity: 0.35; r: 9; }
+      }
+      .fadein { animation: fadein 0.8s ease-out both; }
+      @keyframes fadein {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    ]]></style>
+  </defs>
+  <rect width="440" height="200" rx="20" fill="#F4F7FA"/>
+  <rect x="1" y="1" width="438" height="198" rx="19" fill="none" stroke="#D5DEE8" stroke-width="1.5"/>
+
+  <rect x="0" y="0" width="440" height="56" rx="20" fill="#115E59" opacity="0.14"/>
+  <rect x="0" y="28" width="440" height="28" fill="#115E59" opacity="0.14"/>
+  <text x="24" y="36" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="750" fill="#115E59">i</text>
+  <rect x="297.2" y="16" width="122.8" height="24" rx="12" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+  <text x="358.6" y="32" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F766E">En producción</text>
+
+  <text x="24" y="88" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0B1623">idCode</text>
+  <text x="24" y="112" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#0F766E">Software a medida</text>
+  <text x="24" y="134" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5A6B7D">Desarrollo de plataformas web y aplicaciones</text>
+  <text x="24" y="150" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5A6B7D">móviles.</text>
+  
+    <g transform="translate(24, 156)">
+      <rect width="53" height="24" rx="8" fill="#EEF4F9" stroke="#D5DEE8" stroke-width="1"/>
+      <text x="26.5" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5A6B7D">React</text>
+    </g>
+    <g transform="translate(85, 156)">
+      <rect width="67.80000000000001" height="24" rx="8" fill="#EEF4F9" stroke="#D5DEE8" stroke-width="1"/>
+      <text x="33.900000000000006" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5A6B7D">Node.js</text>
+    </g>
+    <g transform="translate(160.8, 156)">
+      <rect width="67.80000000000001" height="24" rx="8" fill="#EEF4F9" stroke="#D5DEE8" stroke-width="1"/>
+      <text x="33.900000000000006" y="16" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="11" fill="#5A6B7D">Flutter</text>
+    </g>
+
+</svg>

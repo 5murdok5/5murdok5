@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="120" viewBox="0 0 900 120" role="img" aria-label="Serpiente de contribuciones (se genera en CI)">
+  <rect width="900" height="120" rx="12" fill="#F4F7FA"/>
+  <rect x="1" y="1" width="898" height="118" rx="11" fill="none" stroke="#D5DEE8" stroke-width="1.5"/>
+  <text x="450" y="58" text-anchor="middle" font-family="ui-sans-serif,system-ui,sans-serif" font-size="14" fill="#5A6B7D">Serpiente de contribuciones · se genera automáticamente en GitHub Actions</text>
+  <text x="450" y="82" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="11" fill="#8A9AAB">Platane/snk · modo claro</text>
+</svg>

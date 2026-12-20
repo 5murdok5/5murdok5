@@ -1,49 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 900 360" role="img" aria-label="Estadísticas de GitHub de Santiago Moreno">
-  <title>Estadísticas de GitHub — Santiago Moreno</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="260" viewBox="0 0 440 260" role="img" aria-label="2.553 contribuciones el último año">
+  <title>Actividad y racha</title>
   <defs>
-    <linearGradient id="statsBg-light" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#F7F9FC"/>
-      <stop offset="100%" stop-color="#EEF3F8"/>
+    <linearGradient id="bg-light-Actividady" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F7FA"/>
+      <stop offset="100%" stop-color="#E8EEF5"/>
     </linearGradient>
+    <style><![CDATA[
+      .pulse { animation: pulse 2.2s ease-in-out infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; r: 5; }
+        50% { opacity: 0.35; r: 9; }
+      }
+      .fadein { animation: fadein 0.8s ease-out both; }
+      @keyframes fadein {
+        from { opacity: 0; transform: translateY(6px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+    ]]></style>
   </defs>
+  <rect width="440" height="260" rx="20" fill="#F4F7FA"/>
+  <rect x="1" y="1" width="438" height="258" rx="19" fill="none" stroke="#D5DEE8" stroke-width="1.5"/>
 
-  <rect width="900" height="360" rx="24" fill="url(#statsBg-light)"/>
-  <rect x="1" y="1" width="898" height="358" rx="23" fill="none" stroke="#D7E0EA" stroke-width="2"/>
+  <text x="24" y="36" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#5A6B7D">Actividad y racha</text>
+  <text x="24" y="78" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="40" font-weight="750" fill="#0B1623">2.553</text>
+  <text x="24" y="104" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#5A6B7D">contribuciones · último año</text>
 
-  <text x="36" y="48" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="24" font-weight="700" fill="#0F1B2D">GitHub en números</text>
-  <text x="36" y="78" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#5B6B7C">Datos en vivo vía API · actualizado 20 dic 2026</text>
-  <rect x="700" y="34" width="164" height="36" rx="18" fill="#CCFBF1"/>
-  <text x="782" y="57" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" font-weight="600" fill="#115E59">@5murdok5</text>
+  <rect x="24" y="124" width="188" height="56" rx="12" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+  <text x="40" y="148" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8A9AAB">Racha actual</text>
+  <text x="40" y="168" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0F766E">7 días</text>
 
-  <g transform="translate(36, 108)">
-    <rect width="264" height="100" rx="16" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.5"/>
-    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#5B6B7C">Repos públicos</text>
-    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#0F1B2D">29</text>
-  </g>
-  <g transform="translate(324, 108)">
-    <rect width="264" height="100" rx="16" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.5"/>
-    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#5B6B7C">Stars recibidas</text>
-    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#0F1B2D">15</text>
-  </g>
-  <g transform="translate(612, 108)">
-    <rect width="264" height="100" rx="16" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.5"/>
-    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#5B6B7C">Followers</text>
-    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#0F1B2D">3</text>
-  </g>
-  <g transform="translate(36, 228)">
-    <rect width="264" height="100" rx="16" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.5"/>
-    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#5B6B7C">Contribuciones (año)</text>
-    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#0F1B2D">2.551</text>
-  </g>
-  <g transform="translate(324, 228)">
-    <rect width="264" height="100" rx="16" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.5"/>
-    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#5B6B7C">Años en GitHub</text>
-    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#0F1B2D">9</text>
-  </g>
-  <g transform="translate(612, 228)">
-    <rect width="264" height="100" rx="16" fill="#FFFFFF" stroke="#D7E0EA" stroke-width="1.5"/>
-    <text x="22" y="36" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="13" font-weight="600" fill="#5B6B7C">Repos propios</text>
-    <text x="22" y="74" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="700" fill="#0F1B2D">26</text>
-  </g>
+  <rect x="228" y="124" width="188" height="56" rx="12" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+  <text x="244" y="148" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8A9AAB">Más larga</text>
+  <text x="244" y="168" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="20" font-weight="700" fill="#0B1623">13 días</text>
+
+  <text x="24" y="214" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace" font-size="12" fill="#5A6B7D">commits 95  ·  PRs 2  ·  repos 29</text>
+  <text x="24" y="238" font-family="ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#8A9AAB">Actualizado 20 dic 2026</text>
+
 </svg>
