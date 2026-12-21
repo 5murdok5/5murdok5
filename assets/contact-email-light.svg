@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="214" height="80" viewBox="0 0 214 80" role="img" aria-label="Email: santiago.moreno52@gmail.com">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="214" height="80" viewBox="0 0 214 80" role="img" aria-label="Email: Enviar correo">
   <title>Email</title>
   <defs>
     <style><![CDATA[
@@ -12,11 +12,11 @@
   <rect x="8" y="8" width="198" height="64" rx="20" fill="#F5F4F0"/>
   <rect x="8.75" y="8.75" width="196.5" height="62.5" rx="19" fill="none" stroke="#E4E4E4" stroke-width="1"/>
 
-  <g transform="translate(22 28) scale(0.75)"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/></g>
-  <text x="52" y="36" font-family="PBody" font-weight="600" font-size="14" fill="#0B0B0C">Email</text>
-  <text x="52" y="56" font-family="PBody" font-size="11" fill="#6A6E6E">santiago.moreno52@gmail.…</text>
+  <g transform="translate(20 28) scale(0.75)"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/></g>
+  <text x="48" y="36" font-family="PBody" font-weight="600" font-size="14" fill="#0B0B0C">Email</text>
+  <text x="48" y="56" font-family="PBody" font-size="11" fill="#6A6E6E">Enviar correo</text>
   
-  <circle cx="186" cy="40" r="11" fill="#9EFC65"/>
-  <path d="M183.25 42.75 L188.2 37.8 M185.45 37.8 H188.2 V40.55" stroke="#0B0B0C" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="188" cy="40" r="11" fill="#9EFC65"/>
+  <path d="M185.25 42.75 L190.2 37.8 M187.45 37.8 H190.2 V40.55" stroke="#0B0B0C" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 
 </svg>

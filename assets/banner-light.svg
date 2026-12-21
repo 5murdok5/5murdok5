@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Santiago Moreno, desarrollador Full-Stack en Loja, Ecuador">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="900" height="300" viewBox="0 0 900 300" role="img" aria-label="Santiago Moreno, desarrollador Full-Stack en Loja, Ecuador. Clic para escribir un correo.">
   <title>Santiago Moreno — Desarrollador Full-Stack</title>
   <defs>
     <style><![CDATA[
@@ -12,25 +12,24 @@
   <rect x="8" y="8" width="884" height="284" rx="30" fill="#122020"/>
   
 
-  <text x="36" y="52" font-family="PBody" font-size="13" font-weight="600" fill="#9EFC65">Disponible para remoto, desde Loja, Ecuador</text>
+  <text x="36" y="52" font-family="PBody" font-size="13" font-weight="600" fill="#9EFC65">Disponible para trabajo remoto · Loja, Ecuador</text>
   <circle cx="24" cy="48" r="4.5" fill="#9EFC65"/>
   <circle class="pulse" cx="24" cy="48" r="4.5" fill="#9EFC65"/>
 
-  <text x="24" y="118" font-family="PDisplay" font-weight="800" font-size="52" fill="#F5F4F0" letter-spacing="-1.2">Santiago Moreno</text>
-  <text x="24" y="158" font-family="PDisplay" font-weight="600" font-size="22" fill="#9EFC65">Desarrollador Full-Stack, ~6 años</text>
+  <text x="24" y="112" font-family="PDisplay" font-weight="800" font-size="52" fill="#F5F4F0" letter-spacing="-1.2">Santiago Moreno</text>
+  <text x="24" y="150" font-family="PDisplay" font-weight="600" font-size="22" fill="#9EFC65">Desarrollador Full-Stack · ~6 años</text>
 
-  <text x="24" y="198" font-family="PBody" font-size="15" fill="#F5F4F0" opacity="0.82">Hago productos que ya corren en producción:</text>
-  <text x="24" y="220" font-family="PBody" font-size="15" fill="#F5F4F0" opacity="0.82">courier, logística y software a medida desde Ecuador.</text>
+  <text x="24" y="188" font-family="PBody" font-size="15" fill="#F5F4F0">Desarrollo plataformas web, APIs y aplicaciones móviles en producción.</text>
+  <text x="24" y="210" font-family="PBody" font-size="15" fill="#F5F4F0">Desde 2021 lidero la arquitectura y el desarrollo de Rapifas Courier</text>
+  <text x="24" y="232" font-family="PBody" font-size="15" fill="#F5F4F0">y del SaaS logístico Vlocs.</text>
 
-  <a href="mailto:santiago.moreno52@gmail.com">
-    <rect x="24" y="244" width="168" height="36" rx="18" fill="#9EFC65"/>
-    <text x="44" y="267" font-family="PBody" font-weight="600" font-size="14" fill="#0B0B0C">Escribirme</text>
-    
-  <circle cx="168" cy="262" r="12" fill="#0B0B0C"/>
-  <path d="M165 265 L170.4 259.6 M167.4 259.6 H170.4 V262.6" stroke="#9EFC65" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  </a>
+  <rect x="24" y="250" width="168" height="36" rx="18" fill="#9EFC65"/>
+  <text x="44" y="273" font-family="PBody" font-weight="600" font-size="14" fill="#0B0B0C">Contactar</text>
+  
+  <circle cx="168" cy="268" r="12" fill="#0B0B0C"/>
+  <path d="M165 271 L170.4 265.6 M167.4 265.6 H170.4 V268.6" stroke="#9EFC65" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <text x="212" y="267" font-family="PBody" font-size="13" fill="#F5F4F0" opacity="0.55">@5murdok5</text>
+  <text x="212" y="273" font-family="PBody" font-size="13" fill="#6A6E6E">@5murdok5</text>
 
   <circle cx="780" cy="90" r="78" fill="#9EFC65" opacity="0.95"/>
   <circle cx="860" cy="210" r="54" fill="#FFBCFC" opacity="0.9"/>
