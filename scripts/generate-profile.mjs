@@ -94,6 +94,7 @@ const BRAND = {
   gmail: "#EA4335",
   linkedin: "#0A66C2",
   apple: "#000000",
+  globe: "#0B0B0C",
 };
 
 const ALLOWED_LANGUAGES = new Set([
@@ -445,24 +446,25 @@ async function collectStats() {
 function renderHero(theme) {
   const w = ROW;
   const h = 300;
+  // CTA visual sin <a> interno: GitHub elimina enlaces dentro de SVG servidos como <img>.
+  // El README envuelve todo el Hero en mailto: para que el clic funcione de verdad.
   const body = `
-  <text x="36" y="52" font-family="PBody" font-size="13" font-weight="600" fill="${theme.lime}">Disponible para remoto, desde Loja, Ecuador</text>
+  <text x="36" y="52" font-family="PBody" font-size="13" font-weight="600" fill="${theme.lime}">Disponible para trabajo remoto · Loja, Ecuador</text>
   <circle cx="24" cy="48" r="4.5" fill="${theme.lime}"/>
   <circle class="pulse" cx="24" cy="48" r="4.5" fill="${theme.lime}"/>
 
-  <text x="24" y="118" font-family="PDisplay" font-weight="800" font-size="52" fill="${theme.onDark}" letter-spacing="-1.2">Santiago Moreno</text>
-  <text x="24" y="158" font-family="PDisplay" font-weight="600" font-size="22" fill="${theme.lime}">Desarrollador Full-Stack, ~6 años</text>
+  <text x="24" y="112" font-family="PDisplay" font-weight="800" font-size="52" fill="${theme.onDark}" letter-spacing="-1.2">Santiago Moreno</text>
+  <text x="24" y="150" font-family="PDisplay" font-weight="600" font-size="22" fill="${theme.lime}">Desarrollador Full-Stack · ~6 años</text>
 
-  <text x="24" y="198" font-family="PBody" font-size="15" fill="${theme.onDark}" opacity="0.82">Hago productos que ya corren en producción:</text>
-  <text x="24" y="220" font-family="PBody" font-size="15" fill="${theme.onDark}" opacity="0.82">courier, logística y software a medida desde Ecuador.</text>
+  <text x="24" y="188" font-family="PBody" font-size="15" fill="${theme.onDark}">Desarrollo plataformas web, APIs y aplicaciones móviles en producción.</text>
+  <text x="24" y="210" font-family="PBody" font-size="15" fill="${theme.onDark}">Desde 2021 lidero la arquitectura y el desarrollo de Rapifas Courier</text>
+  <text x="24" y="232" font-family="PBody" font-size="15" fill="${theme.onDark}">y del SaaS logístico Vlocs.</text>
 
-  <a href="mailto:santiago.moreno52@gmail.com">
-    <rect x="24" y="244" width="168" height="36" rx="18" fill="${theme.lime}"/>
-    <text x="44" y="267" font-family="PBody" font-weight="600" font-size="14" fill="${theme.onLime}">Escribirme</text>
-    ${arrowCircle(168, 262, 12, theme.onLime, theme.lime)}
-  </a>
+  <rect x="24" y="250" width="168" height="36" rx="18" fill="${theme.lime}"/>
+  <text x="44" y="273" font-family="PBody" font-weight="600" font-size="14" fill="${PAL.ink}">Contactar</text>
+  ${arrowCircle(168, 268, 12, PAL.ink, theme.lime)}
 
-  <text x="212" y="267" font-family="PBody" font-size="13" fill="${theme.onDark}" opacity="0.55">@${USERNAME}</text>
+  <text x="212" y="273" font-family="PBody" font-size="13" fill="${theme.muted}">@${USERNAME}</text>
 
   <circle cx="780" cy="90" r="78" fill="${theme.lime}" opacity="0.95"/>
   <circle cx="860" cy="210" r="54" fill="${theme.pink}" opacity="0.9"/>
@@ -473,7 +475,7 @@ function renderHero(theme) {
     height: h,
     theme,
     title: "Santiago Moreno — Desarrollador Full-Stack",
-    aria: "Santiago Moreno, desarrollador Full-Stack en Loja, Ecuador",
+    aria: "Santiago Moreno, desarrollador Full-Stack en Loja, Ecuador. Clic para escribir un correo.",
     body,
     bg: theme.dark,
     stroke: false,
@@ -487,19 +489,19 @@ function renderActivity(theme, stats) {
   const h = 280;
   const contrib = formatNumber(stats.contributions);
   const body = `
-  <text x="28" y="42" font-family="PBody" font-weight="600" font-size="13" fill="${theme.onLime}" opacity="0.75">Actividad en GitHub</text>
-  <text x="28" y="108" font-family="PDisplay" font-weight="800" font-size="64" fill="${theme.onLime}" letter-spacing="-1.5">${escapeXml(contrib)}</text>
-  <text x="28" y="138" font-family="PBody" font-size="15" fill="${theme.onLime}" opacity="0.8">contribuciones en el último año</text>
+  <text x="28" y="42" font-family="PBody" font-weight="600" font-size="13" fill="${PAL.ink}">Actividad en GitHub</text>
+  <text x="28" y="108" font-family="PDisplay" font-weight="800" font-size="64" fill="${PAL.ink}" letter-spacing="-1.5">${escapeXml(contrib)}</text>
+  <text x="28" y="138" font-family="PBody" font-size="15" fill="${PAL.ink}">contribuciones en el último año</text>
 
-  <rect x="28" y="164" width="230" height="72" rx="16" fill="${theme.onLime}" opacity="0.14"/>
-  <text x="44" y="194" font-family="PBody" font-size="12" fill="${theme.onLime}" opacity="0.7">Racha actual</text>
-  <text x="44" y="220" font-family="PDisplay" font-weight="700" font-size="26" fill="${theme.onLime}">${formatNumber(stats.streaks?.current ?? 0)} días</text>
+  <rect x="28" y="164" width="230" height="72" rx="16" fill="${PAL.ink}" opacity="0.12"/>
+  <text x="44" y="194" font-family="PBody" font-size="12" fill="${PAL.ink}">Racha actual</text>
+  <text x="44" y="220" font-family="PDisplay" font-weight="700" font-size="26" fill="${PAL.ink}">${formatNumber(stats.streaks?.current ?? 0)} días</text>
 
-  <rect x="274" y="164" width="230" height="72" rx="16" fill="${theme.onLime}" opacity="0.14"/>
-  <text x="290" y="194" font-family="PBody" font-size="12" fill="${theme.onLime}" opacity="0.7">La más larga</text>
-  <text x="290" y="220" font-family="PDisplay" font-weight="700" font-size="26" fill="${theme.onLime}">${formatNumber(stats.streaks?.longest ?? 0)} días</text>
+  <rect x="274" y="164" width="230" height="72" rx="16" fill="${PAL.ink}" opacity="0.12"/>
+  <text x="290" y="194" font-family="PBody" font-size="12" fill="${PAL.ink}">Racha máxima</text>
+  <text x="290" y="220" font-family="PDisplay" font-weight="700" font-size="26" fill="${PAL.ink}">${formatNumber(stats.streaks?.longest ?? 0)} días</text>
 
-  <text x="28" y="258" font-family="PBody" font-size="12" fill="${theme.onLime}" opacity="0.65">${formatNumber(stats.commits)} commits, ${formatNumber(stats.prs)} PRs, ${formatNumber(stats.publicRepos)} repos</text>
+  <text x="28" y="258" font-family="PBody" font-size="12" fill="${PAL.ink}">${formatNumber(stats.commits)} commits · ${formatNumber(stats.prs)} PRs · ${formatNumber(stats.publicRepos)} repos</text>
 `;
   return svgCard({
     width: w,
@@ -619,9 +621,9 @@ function renderRapifas(theme) {
   <text x="480" y="108" font-family="PDisplay" font-weight="600" font-size="18" fill="${theme.ink}">1.000–3.000 envíos al mes</text>
 
   <text x="480" y="148" font-family="PBody" font-size="14" fill="${theme.muted}">Plataforma de courier con web, API,</text>
-  <text x="480" y="168" font-family="PBody" font-size="14" fill="${theme.muted}">operación y app móvil.</text>
-  <text x="480" y="196" font-family="PBody" font-size="14" fill="${theme.muted}">145 operadores, cerca de 1.500 usuarios</text>
-  <text x="480" y="216" font-family="PBody" font-size="14" fill="${theme.muted}">OCR con ML Kit + Gemini API</text>
+  <text x="480" y="168" font-family="PBody" font-size="14" fill="${theme.muted}">operación y aplicación móvil.</text>
+  <text x="480" y="196" font-family="PBody" font-size="14" fill="${theme.muted}">145 operadores · ~1.500 usuarios</text>
+  <text x="480" y="216" font-family="PBody" font-size="14" fill="${theme.muted}">OCR con ML Kit y Gemini API</text>
 
   <g transform="translate(480, 258)">
     ${icon("react", 0, 0, 16)}
@@ -680,7 +682,7 @@ function renderProjectSmall(theme, project) {
 
 function renderExperience(theme) {
   const w = 540;
-  const h = 280;
+  const h = 300;
   const rows = [
     {
       title: "Rapifas Courier",
@@ -688,20 +690,20 @@ function renderExperience(theme) {
     },
     {
       title: "Vlocs e idCode",
-      detail: "Los fundé para logística SaaS y proyectos a medida.",
+      detail: "Fundador: SaaS logístico y software a medida.",
     },
     {
-      title: "Antes",
+      title: "Anteriormente",
       detail: "SmartMenu, Markapp y Prendho (UTPL).",
     },
     {
-      title: "Estudio",
-      detail: "Tecnologías de la Información en la UTPL.",
+      title: "Formación",
+      detail: "Tecnologías de la Información · UTPL.",
     },
   ];
   const list = rows
     .map((row, i) => {
-      const y = 68 + i * 48;
+      const y = 84 + i * 48;
       return `
   <circle cx="32" cy="${y}" r="4" fill="${theme.lime}"/>
   ${i < rows.length - 1 ? `<line x1="32" y1="${y + 8}" x2="32" y2="${y + 40}" stroke="${theme.border}" stroke-width="1.5"/>` : ""}
@@ -710,7 +712,7 @@ function renderExperience(theme) {
     })
     .join("");
   const body = `
-  <text x="28" y="40" font-family="PBody" font-weight="600" font-size="13" fill="${theme.muted}">Experiencia</text>
+  <text x="28" y="44" font-family="PBody" font-weight="600" font-size="13" fill="${theme.muted}">Experiencia</text>
   ${list}
 `;
   return svgCard({
@@ -726,16 +728,20 @@ function renderExperience(theme) {
 function renderPhonebox(theme) {
   const w = ROW;
   const h = 168;
+  // Contraste WCAG AA fijo sobre butter en ambos modos (nunca theme.ink del modo oscuro).
+  const ink = PAL.ink;
+  const pillBg = PAL.ink;
+  const pillFg = PAL.white;
   const body = `
-  <text x="44" y="48" font-family="PBody" font-weight="600" font-size="12" fill="${theme.onLime}" opacity="0.7">Open source, todavía en desarrollo</text>
-  <text x="44" y="84" font-family="PDisplay" font-weight="800" font-size="28" fill="${theme.onLime}" letter-spacing="-0.6">PhoneBox v2</text>
-  <rect x="720" y="58" width="148" height="28" rx="14" fill="${theme.ink}"/>
-  <text x="794" y="77" text-anchor="middle" font-family="PBody" font-weight="600" font-size="12" fill="${theme.butter}">MIT, WIP</text>
-  <text x="44" y="116" font-family="PBody" font-size="14" fill="${theme.onLime}" opacity="0.8">Mando remoto de macOS desde el teléfono, tipo Steam Deck.</text>
-  <text x="44" y="138" font-family="PBody" font-size="14" fill="${theme.onLime}" opacity="0.8">Rust ligero, protocolo versionado por WebSocket en LAN.</text>
+  <text x="44" y="48" font-family="PBody" font-weight="600" font-size="12" fill="${ink}">Open source · en desarrollo</text>
+  <text x="44" y="84" font-family="PDisplay" font-weight="800" font-size="28" fill="${ink}" letter-spacing="-0.6">PhoneBox v2</text>
+  <rect x="720" y="58" width="148" height="28" rx="14" fill="${pillBg}"/>
+  <text x="794" y="77" text-anchor="middle" font-family="PBody" font-weight="600" font-size="12" fill="${pillFg}">MIT, WIP</text>
+  <text x="44" y="116" font-family="PBody" font-size="14" fill="${ink}">Control remoto de macOS desde el teléfono.</text>
+  <text x="44" y="138" font-family="PBody" font-size="14" fill="${ink}">Rust ligero · protocolo WebSocket versionado en LAN.</text>
   <g transform="translate(700, 120)">
-    ${icon("rust", 0, 0, 16, theme.onLime)}
-    ${icon("apple", 28, 0, 16, theme.onLime)}
+    ${icon("rust", 0, 0, 16, ink)}
+    ${icon("apple", 28, 0, 16, ink)}
   </g>
 `;
   return svgCard({
@@ -743,7 +749,7 @@ function renderPhonebox(theme) {
     height: h,
     theme,
     title: "PhoneBox v2",
-    aria: "PhoneBox v2 — mando remoto de macOS, MIT, en desarrollo",
+    aria: "PhoneBox v2 — control remoto de macOS, licencia MIT, en desarrollo",
     body,
     bg: theme.butter,
     stroke: false,
@@ -752,7 +758,9 @@ function renderPhonebox(theme) {
 
 function renderStack(theme) {
   const w = ROW;
-  const h = 250;
+  const h = 330;
+  const chipH = 28;
+  const chipGapY = 12;
   const groups = [
     {
       title: "Frontend",
@@ -792,28 +800,31 @@ function renderStack(theme) {
     },
   ];
 
-  let body = `<text x="28" y="40" font-family="PBody" font-weight="600" font-size="13" fill="${theme.muted}">Stack</text>`;
+  // Filas de categorías con ≥32px libres entre el final de la fila superior y el título inferior.
+  const rowTitleY = [72, 208];
+  let body = `<text x="28" y="44" font-family="PBody" font-weight="600" font-size="13" fill="${theme.muted}">Stack</text>`;
   groups.forEach((g, gi) => {
     const col = gi % 2;
     const row = Math.floor(gi / 2);
     const x0 = 28 + col * 440;
-    const y0 = 64 + row * 90;
+    const y0 = rowTitleY[row];
     body += `<text x="${x0}" y="${y0}" font-family="PBody" font-weight="600" font-size="13" fill="${theme.ink}">${escapeXml(g.title)}</text>`;
     let x = x0;
-    let y = y0 + 18;
+    let y = y0 + 22;
     for (const [slug, label] of g.items) {
       const tw = 40 + label.length * 7.2;
       if (x + tw > x0 + 410) {
         x = x0;
-        y += 36;
+        y += chipH + chipGapY;
       }
       const iconFill =
-        theme.name === "dark" && (slug === "express" || slug === "rust" || slug === "apple" || slug === "github")
+        theme.name === "dark" &&
+        (slug === "express" || slug === "rust" || slug === "apple" || slug === "github" || slug === "globe")
           ? theme.onDark
           : BRAND[slug];
       body += `
   <g transform="translate(${x}, ${y})">
-    <rect width="${tw}" height="28" rx="10" fill="${theme.page}" stroke="${theme.border}"/>
+    <rect width="${tw}" height="${chipH}" rx="10" fill="${theme.page}" stroke="${theme.border}"/>
     ${icon(slug, 8, 5, 16, iconFill)}
     <text x="30" y="18" font-family="PBody" font-size="12" fill="${theme.ink}">${escapeXml(label)}</text>
   </g>`;
@@ -823,11 +834,11 @@ function renderStack(theme) {
       const tw = 20 + label.length * 7.2;
       if (x + tw > x0 + 410) {
         x = x0;
-        y += 36;
+        y += chipH + chipGapY;
       }
       body += `
   <g transform="translate(${x}, ${y})">
-    <rect width="${tw}" height="28" rx="10" fill="${theme.page}" stroke="${theme.border}"/>
+    <rect width="${tw}" height="${chipH}" rx="10" fill="${theme.page}" stroke="${theme.border}"/>
     <text x="${tw / 2}" y="18" text-anchor="middle" font-family="PBody" font-size="12" fill="${theme.ink}">${escapeXml(label)}</text>
   </g>`;
       x += tw + 8;
@@ -847,13 +858,17 @@ function renderStack(theme) {
 function renderContact(theme, contact) {
   const w = 214;
   const h = 80;
-  const handle =
-    contact.handle.length > 26 ? `${contact.handle.slice(0, 24)}…` : contact.handle;
+  // Subtítulo corto para no chocar con la flecha (≥20px libres).
+  const handle = contact.handle;
+  const iconFill =
+    theme.name === "dark" && (contact.icon === "github" || contact.icon === "globe" || contact.icon === "apple")
+      ? theme.onDark
+      : BRAND[contact.icon] || theme.ink;
   const body = `
-  ${icon(contact.icon, 22, 28, 18, theme.name === "dark" ? theme.onDark : BRAND[contact.icon] || theme.ink)}
-  <text x="52" y="36" font-family="PBody" font-weight="600" font-size="14" fill="${theme.ink}">${escapeXml(contact.label)}</text>
-  <text x="52" y="56" font-family="PBody" font-size="11" fill="${theme.muted}">${escapeXml(handle)}</text>
-  ${arrowCircle(186, 40, 11, theme.lime, theme.onLime)}
+  ${icon(contact.icon, 20, 28, 18, iconFill)}
+  <text x="48" y="36" font-family="PBody" font-weight="600" font-size="14" fill="${theme.ink}">${escapeXml(contact.label)}</text>
+  <text x="48" y="56" font-family="PBody" font-size="11" fill="${theme.muted}">${escapeXml(handle)}</text>
+  ${arrowCircle(188, 40, 11, theme.lime, theme.onLime)}
 `;
   return svgCard({
     width: w,
@@ -893,7 +908,7 @@ async function main() {
       key: "idcode",
       name: "idCode",
       metric: "4 proyectos a medida",
-      blurb: "Web y apps móviles para clientes reales.",
+      blurb: "Plataformas web y aplicaciones móviles a medida.",
       image: "idcode-card",
       icons: ["react", "nodedotjs", "flutter"],
       accent: PAL.pink,
@@ -902,7 +917,7 @@ async function main() {
       key: "atenea",
       name: "Atenea",
       metric: "Certificaciones",
-      blurb: "Plataforma web de certificaciones en vivo.",
+      blurb: "Plataforma web de certificaciones en producción.",
       image: "atenea-card",
       icons: ["react", "firebase"],
       accent: PAL.butter,
@@ -919,11 +934,11 @@ async function main() {
     {
       key: "email",
       label: "Email",
-      handle: "santiago.moreno52@gmail.com",
+      handle: "Enviar correo",
       icon: "gmail",
     },
-    { key: "vlocs", label: "Vlocs", handle: "vlocs.ec", icon: "github" },
-    { key: "idcode", label: "idCode", handle: "idcode.ec", icon: "github" },
+    { key: "vlocs", label: "Vlocs", handle: "vlocs.ec", icon: "globe" },
+    { key: "idcode", label: "idCode", handle: "idcode.ec", icon: "globe" },
   ];
 
   for (const [themeName, theme] of Object.entries(THEMES)) {
@@ -964,18 +979,17 @@ async function main() {
 
 function renderFocusFixed(theme) {
   const w = 348;
-  const h = 280;
+  const h = 300;
   const ink = theme.onDark;
   const points = [
-    "IA todos los días para escribir y revisar código.",
-    "Harnesses y entornos para agentes cuando hace falta.",
-    "Prototipo rápido con criterio de producto.",
-    "Gemini API en Rapifas (OCR de documentos).",
+    "Copiloto para prototipar, probar y documentar; el diseño técnico y la revisión quedan a mi cargo.",
+    "Entornos y harnesses para agentes en tareas repetitivas y validación de código.",
+    "Gemini API en Rapifas (novedades de ruta) y ML Kit para OCR de comprobantes.",
   ];
   const list = points
     .map((p, i) => {
-      const y = 78 + i * 42;
-      const lines = wrapText(p, 34, 2);
+      const y = 78 + i * 68;
+      const lines = wrapText(p, 36, 3);
       return `
   <rect x="28" y="${y - 10}" width="8" height="8" rx="2" fill="${theme.lime}"/>
   ${lines
@@ -987,15 +1001,15 @@ function renderFocusFixed(theme) {
     })
     .join("");
   const body = `
-  <text x="28" y="40" font-family="PBody" font-weight="600" font-size="13" fill="${theme.lime}">IA en mi flujo</text>
-  <text x="28" y="62" font-family="PBody" font-size="12" fill="${theme.faint}">Cómo la uso de verdad</text>
+  <text x="28" y="44" font-family="PBody" font-weight="600" font-size="13" fill="${theme.lime}">Desarrollo asistido por IA</text>
   ${list}
 `;
   return svgCard({
     width: w,
     height: h,
     theme,
-    title: "IA en el flujo",
+    title: "Desarrollo asistido por IA",
+    aria: "Desarrollo asistido por IA: copiloto bajo criterio técnico y revisión humana",
     body,
     bg: theme.dark,
     stroke: false,

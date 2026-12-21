@@ -12,18 +12,18 @@
   <rect x="8" y="8" width="524" height="264" rx="28" fill="#9EFC65"/>
   
 
-  <text x="28" y="42" font-family="PBody" font-weight="600" font-size="13" fill="#0B0B0C" opacity="0.75">Actividad en GitHub</text>
+  <text x="28" y="42" font-family="PBody" font-weight="600" font-size="13" fill="#0B0B0C">Actividad en GitHub</text>
   <text x="28" y="108" font-family="PDisplay" font-weight="800" font-size="64" fill="#0B0B0C" letter-spacing="-1.5">2.549</text>
-  <text x="28" y="138" font-family="PBody" font-size="15" fill="#0B0B0C" opacity="0.8">contribuciones en el último año</text>
+  <text x="28" y="138" font-family="PBody" font-size="15" fill="#0B0B0C">contribuciones en el último año</text>
 
-  <rect x="28" y="164" width="230" height="72" rx="16" fill="#0B0B0C" opacity="0.14"/>
-  <text x="44" y="194" font-family="PBody" font-size="12" fill="#0B0B0C" opacity="0.7">Racha actual</text>
+  <rect x="28" y="164" width="230" height="72" rx="16" fill="#0B0B0C" opacity="0.12"/>
+  <text x="44" y="194" font-family="PBody" font-size="12" fill="#0B0B0C">Racha actual</text>
   <text x="44" y="220" font-family="PDisplay" font-weight="700" font-size="26" fill="#0B0B0C">7 días</text>
 
-  <rect x="274" y="164" width="230" height="72" rx="16" fill="#0B0B0C" opacity="0.14"/>
-  <text x="290" y="194" font-family="PBody" font-size="12" fill="#0B0B0C" opacity="0.7">La más larga</text>
+  <rect x="274" y="164" width="230" height="72" rx="16" fill="#0B0B0C" opacity="0.12"/>
+  <text x="290" y="194" font-family="PBody" font-size="12" fill="#0B0B0C">Racha máxima</text>
   <text x="290" y="220" font-family="PDisplay" font-weight="700" font-size="26" fill="#0B0B0C">13 días</text>
 
-  <text x="28" y="258" font-family="PBody" font-size="12" fill="#0B0B0C" opacity="0.65">95 commits, 3 PRs, 29 repos</text>
+  <text x="28" y="258" font-family="PBody" font-size="12" fill="#0B0B0C">96 commits · 3 PRs · 29 repos</text>
 
 </svg>
