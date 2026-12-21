@@ -1,15 +1,107 @@
 {
-  "generatedAt": "2026-12-20T18:39:33.908Z",
+  "generatedAt": "2026-12-20T19:20:22.066Z",
   "username": "5murdok5",
   "name": "Santiago Moreno",
   "publicRepos": 29,
   "ownRepos": 26,
   "followers": 3,
-  "following": 2,
   "stars": 15,
-  "forks": 0,
   "yearsOnGitHub": 9,
   "createdAt": "2017-08-21T16:51:49Z",
-  "commits": 94,
-  "contributions": 2551
+  "commits": 95,
+  "prs": 3,
+  "contributions": 2554,
+  "streaks": {
+    "current": 7,
+    "longest": 13,
+    "activeDays": 229
+  },
+  "monthly": [
+    {
+      "key": "2026-01",
+      "label": "ene",
+      "value": 57
+    },
+    {
+      "key": "2026-02",
+      "label": "feb",
+      "value": 39
+    },
+    {
+      "key": "2026-03",
+      "label": "mar",
+      "value": 152
+    },
+    {
+      "key": "2026-04",
+      "label": "abr",
+      "value": 85
+    },
+    {
+      "key": "2026-05",
+      "label": "may",
+      "value": 187
+    },
+    {
+      "key": "2026-06",
+      "label": "jun",
+      "value": 128
+    },
+    {
+      "key": "2026-07",
+      "label": "jul",
+      "value": 310
+    },
+    {
+      "key": "2026-08",
+      "label": "ago",
+      "value": 98
+    },
+    {
+      "key": "2026-09",
+      "label": "sep",
+      "value": 453
+    },
+    {
+      "key": "2026-10",
+      "label": "oct",
+      "value": 463
+    },
+    {
+      "key": "2026-11",
+      "label": "nov",
+      "value": 245
+    },
+    {
+      "key": "2026-12",
+      "label": "dic",
+      "value": 311
+    }
+  ],
+  "languages": [
+    {
+      "name": "JavaScript",
+      "count": 8,
+      "pct": 42.1,
+      "color": "#F7DF1E"
+    },
+    {
+      "name": "HTML",
+      "count": 5,
+      "pct": 26.3,
+      "color": "#E34F26"
+    },
+    {
+      "name": "Dart",
+      "count": 4,
+      "pct": 21.1,
+      "color": "#00B4AB"
+    },
+    {
+      "name": "TypeScript",
+      "count": 2,
+      "pct": 10.5,
+      "color": "#3178C6"
+    }
+  ]
 }

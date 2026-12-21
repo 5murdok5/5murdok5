@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="100" viewBox="0 0 900 100" role="img" aria-label="Serpiente de contribuciones">
+  <rect x="8" y="8" width="884" height="84" rx="20" fill="#F5F4F0"/>
+  <rect x="8.75" y="8.75" width="882.5" height="82.5" rx="19" fill="none" stroke="#E4E4E4"/>
+  <text x="450" y="48" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#6A6E6E">La serpiente de contribuciones se genera sola cada día</text>
+  <text x="450" y="70" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#9AA0A0">Platane/snk</text>
+</svg>
