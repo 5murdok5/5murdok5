@@ -13,7 +13,7 @@
   <rect x="8.75" y="8.75" width="330.5" height="262.5" rx="27" fill="none" stroke="#2F3838" stroke-width="1"/>
 
   <text x="28" y="42" font-family="PBody" font-weight="600" font-size="13" fill="#A8ADAD">Últimos 12 meses</text>
-  <text x="28" y="64" font-family="PBody" font-size="12" fill="#7A8080">2.545 contribuciones</text>
+  <text x="28" y="64" font-family="PBody" font-size="12" fill="#7A8080">2.557 contribuciones</text>
   <rect x="28.0" y="200.8" width="18.8" height="17.2" rx="3" fill="#F5F4F0" opacity="0.4300215982721382"/>
     <text x="37.4" y="236" text-anchor="middle" font-family="PBody" font-size="9" fill="#7A8080">ene</text><rect x="52.8" y="206.2" width="18.8" height="11.8" rx="3" fill="#F5F4F0" opacity="0.40475161987041036"/>
     <text x="62.2" y="236" text-anchor="middle" font-family="PBody" font-size="9" fill="#7A8080">feb</text><rect x="77.7" y="172.0" width="18.8" height="46.0" rx="3" fill="#F5F4F0" opacity="0.563390928725702"/>
@@ -25,7 +25,7 @@
     <text x="211.2" y="236" text-anchor="middle" font-family="PBody" font-size="9" fill="#7A8080">ago</text><rect x="226.7" y="81.0" width="18.8" height="137.0" rx="3" fill="#F5F4F0" opacity="0.9859611231101512"/>
     <text x="236.1" y="236" text-anchor="middle" font-family="PBody" font-size="9" fill="#7A8080">sep</text><rect x="251.5" y="78.0" width="18.8" height="140.0" rx="3" fill="#F5F4F0" opacity="1"/>
     <text x="260.9" y="236" text-anchor="middle" font-family="PBody" font-size="9" fill="#7A8080">oct</text><rect x="276.3" y="143.9" width="18.8" height="74.1" rx="3" fill="#F5F4F0" opacity="0.6939524838012958"/>
-    <text x="285.8" y="236" text-anchor="middle" font-family="PBody" font-size="9" fill="#7A8080">nov</text><rect x="301.2" y="118.8" width="18.8" height="99.2" rx="3" fill="#F5F4F0" opacity="0.8104751619870411"/>
+    <text x="285.8" y="236" text-anchor="middle" font-family="PBody" font-size="9" fill="#7A8080">nov</text><rect x="301.2" y="115.2" width="18.8" height="102.8" rx="3" fill="#F5F4F0" opacity="0.8273218142548595"/>
     <text x="310.6" y="236" text-anchor="middle" font-family="PBody" font-size="9" fill="#7A8080">dic</text>
 
 </svg>
